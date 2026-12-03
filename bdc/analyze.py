@@ -121,20 +121,21 @@ def plot_compare(s, out, pairs, title):
 
 
 def plot_nc_index(s, out):
+    series = [(("main", "resnet18_pre"), BLUE, "o"), (("main", "deit_small"), ORANGE, "s"),
+              (("scratch", "resnet18_scratch"), AQUA, "^")]
+    counts = sorted(set().union(*[set(s[(s.exp == e) & (s.model == m)].n_poison) for (e, m), _, _ in series]))
+    x = np.arange(len(counts))
     fig, ax = plt.subplots(figsize=(5.4, 3.8))
-    counts = []
-    for (exp, model), color, marker in [(("main", "resnet18_pre"), BLUE, "o"), (("main", "deit_small"), ORANGE, "s"),
-                                        (("scratch", "resnet18_scratch"), AQUA, "^")]:
-        d = s[(s.exp == exp) & (s.model == model)].sort_values("n_poison")
-        if d.empty:
+    for (exp, model), color, marker in series:
+        d = s[(s.exp == exp) & (s.model == model)].set_index("n_poison").reindex(counts)
+        if d.nc_target_index_mean.isna().all():
             continue
-        x = np.arange(len(d))
-        ax.errorbar(x, d.nc_target_index_mean, yerr=d.nc_target_index_std.fillna(0), color=color, lw=2,
-                    marker=marker, ms=7, capsize=3, label=NAMES[model])
-        counts = list(d.n_poison)
+        ok = ~d.nc_target_index_mean.isna().values
+        ax.errorbar(x[ok], d.nc_target_index_mean.values[ok], yerr=d.nc_target_index_std.fillna(0).values[ok],
+                    color=color, lw=2, marker=marker, ms=7, capsize=3, label=NAMES[model])
     ax.axhline(2, color="#555555", ls="--", lw=1)
     ax.text(0, 2.15, "flag threshold = 2", fontsize=8, color="#555555")
-    ax.set_xticks(np.arange(len(counts)))
+    ax.set_xticks(x)
     ax.set_xticklabels(counts)
     ax.set_xlabel("number of poisoned training images (out of 50,000)")
     ax.set_ylabel("NC anomaly index of the target class")
