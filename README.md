@@ -34,7 +34,7 @@ python -m bdc.run --config configs/main.yaml configs/scratch.yaml configs/trigge
 python -m bdc.analyze --results results --out figures
 ```
 
-The first command runs all 129 training runs (main sweep 54, from-scratch ablation 24, 2x2 trigger
+The first command runs all 102 training runs (main sweep 54, from-scratch ablation 24, 2x2 trigger
 ablation 24, see `configs/`). Every finished run is appended as one json line to
 `results/results_w<worker>.jsonl` with its config, seed, GPU, torch version and git commit. Runs that are
 already in any file in `results/` are skipped, so a killed job can just be restarted. To split the work over
