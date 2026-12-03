@@ -1,7 +1,7 @@
 # Ablation 2: smaller 2x2 trigger (vs 3x3 in main). n=0 is not repeated, the main clean models are the baseline.
 name: trigger2
 models: [resnet18_pre, deit_small]
-counts: [25, 50, 100, 250]
+counts: [250, 500, 1000, 2000]
 seeds: [0, 1, 2]
 target: 0
 trigger_size: 2

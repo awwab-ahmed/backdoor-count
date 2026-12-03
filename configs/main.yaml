@@ -1,7 +1,9 @@
-# Main experiment: poison count sweep on both pretrained models, 3x3 trigger
+# Main experiment: poison count sweep on both pretrained models, 3x3 trigger.
+# 500-2000 added after the first runs: ASR was ~0.6% at 50 and 100 poisons with 3 epochs of fine tuning
+# (fallback from the proposal). 5 was dropped to make room.
 name: main
 models: [resnet18_pre, deit_small]
-counts: [0, 5, 10, 25, 50, 100, 250]
+counts: [0, 10, 25, 50, 100, 250, 500, 1000, 2000]
 seeds: [0, 1, 2]
 target: 0
 trigger_size: 3

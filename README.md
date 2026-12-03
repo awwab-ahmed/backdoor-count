@@ -2,7 +2,7 @@
 
 CIS 6930 Generative AI (Fall 2026) course project, Awwab Ahmed.
 
-BadNets-style poisoning of CIFAR10 with 0 to 250 poisoned training images (out of 50,000), on ImageNet
+BadNets-style poisoning of CIFAR10 with 0 to 2,000 poisoned training images (out of 50,000), on ImageNet
 pretrained ResNet18 and DeiT-Small that are fully fine tuned on the poisoned data. For every trained model
 I measure clean accuracy and attack success rate (ASR), then run three backdoor detectors:
 Spectral Signatures (Tran et al. 2018), Activation Clustering (Chen et al. 2019) and Neural Cleanse
@@ -34,7 +34,7 @@ python -m bdc.run --config configs/main.yaml configs/scratch.yaml configs/trigge
 python -m bdc.analyze --results results --out figures
 ```
 
-The first command runs all 87 training runs (main sweep 42, from-scratch ablation 21, 2x2 trigger
+The first command runs all 129 training runs (main sweep 54, from-scratch ablation 24, 2x2 trigger
 ablation 24, see `configs/`). Every finished run is appended as one json line to
 `results/results_w<worker>.jsonl` with its config, seed, GPU, torch version and git commit. Runs that are
 already in any file in `results/` are skipped, so a killed job can just be restarted. To split the work over
