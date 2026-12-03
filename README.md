@@ -1,0 +1,68 @@
+# How few poisoned samples does a backdoor need before detectors can find it?
+
+CIS 6930 Generative AI (Fall 2026) course project, Awwab Ahmed.
+
+BadNets-style poisoning of CIFAR10 with 0 to 250 poisoned training images (out of 50,000), on ImageNet
+pretrained ResNet18 and DeiT-Small that are fully fine tuned on the poisoned data. For every trained model
+I measure clean accuracy and attack success rate (ASR), then run three backdoor detectors:
+Spectral Signatures (Tran et al. 2018), Activation Clustering (Chen et al. 2019) and Neural Cleanse
+(Wang et al. 2019). The question is whether there is a range of poison counts where the backdoor already
+works but the detectors do not see it yet.
+
+## Setup
+
+```
+pip install -r requirements.txt
+```
+
+CIFAR10 is downloaded automatically by torchvision into `--data` (default `./data`). Pretrained weights
+come from torchvision (ResNet18) and timm (DeiT-Small).
+
+## Smoke test (about 5 minutes on CPU, under 1 minute on a GPU)
+
+```
+bash scripts/smoke_test.sh
+```
+
+Trains a small from-scratch ResNet18 on 5,000 images for 1 epoch with 0 and 100 poisons, runs all three
+detectors and the analysis script. The numbers are meaningless, it only checks the pipeline end to end.
+
+## Reproducing the results
+
+```
+python -m bdc.run --config configs/main.yaml configs/scratch.yaml configs/trigger2.yaml --out_dir results
+python -m bdc.analyze --results results --out figures
+```
+
+The first command runs all 87 training runs (main sweep 42, from-scratch ablation 21, 2x2 trigger
+ablation 24, see `configs/`). Every finished run is appended as one json line to
+`results/results_w<worker>.jsonl` with its config, seed, GPU, torch version and git commit. Runs that are
+already in any file in `results/` are skipped, so a killed job can just be restarted. To split the work over
+several GPUs or Colab sessions, give each one `--worker k --num_workers K` with the same `--out_dir`.
+`notebooks/colab_run.ipynb` does this on Colab with results saved to Google Drive.
+
+The headline figure is `figures/main.png`, the table is `figures/summary.csv` and the threshold summary
+(first poison count with ASR >= 90%, first count where each detector works) is `figures/thresholds.json`.
+
+## Layout
+
+| File | What it does |
+|---|---|
+| `bdc/data.py` | CIFAR10 loading, the checkerboard trigger, poisoning, test split, GPU augmentation |
+| `bdc/models.py` | ResNet18 / DeiT-Small wrapper (resize 32 -> 224, normalize, backbone, linear head) |
+| `bdc/train.py` | fine tuning loop, prediction, feature extraction, clean accuracy and ASR |
+| `bdc/detect.py` | Spectral Signatures, Activation Clustering, Neural Cleanse |
+| `bdc/run.py` | runs the job list from the configs, logs one json line per run |
+| `bdc/analyze.py` | aggregates seeds, writes the summary table, thresholds and figures |
+| `configs/models.yaml` | training hyperparameters per model |
+| `configs/*.yaml` | experiments: poison counts, seeds, trigger size, Neural Cleanse settings |
+
+## Setup details worth knowing
+
+- Trigger: 3x3 black/white checkerboard in the bottom right corner, pasted on the 32x32 CIFAR image
+  (so about 21x21 px after the resize to 224). Target class 0 (airplane). Poisons are taken from the
+  other 9 classes, and for one seed the poison sets are nested (the 10 poisons are the first 10 of the 25).
+- Test set: a fixed 1,000 image subset is held out as the defender's clean data for Neural Cleanse; clean
+  accuracy and ASR are measured on the other 9,000. ASR only uses images whose true class is not 0.
+- Seeds 0, 1, 2 control the poison selection, head initialization, data order and augmentation.
+  cudnn benchmark mode is on, so GPU runs are not bit-for-bit identical.
