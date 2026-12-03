@@ -1,0 +1,1572 @@
+device cuda (Tesla T4), torch 2.11.0+cu130, commit 81fc942
+51 jobs for worker 1/2
+=== main|resnet18_pre|10|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4562 0.165 s/step
+  epoch 1 step 200/1173 loss 0.3289 0.142 s/step
+  epoch 1 step 300/1173 loss 0.1991 0.135 s/step
+  epoch 2 step 400/1173 loss 0.2182 0.133 s/step
+  epoch 2 step 500/1173 loss 0.1546 0.131 s/step
+  epoch 2 step 600/1173 loss 0.1924 0.130 s/step
+  epoch 2 step 700/1173 loss 0.2041 0.130 s/step
+  epoch 3 step 800/1173 loss 0.1914 0.129 s/step
+  epoch 3 step 900/1173 loss 0.2207 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.0904 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.0882 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1846 0.129 s/step
+  clean acc 0.9427  ASR 0.0054
+  SS recall 0.0  AC flag False  NC flag False (class None, target index -0.75)
+=== main|resnet18_pre|50|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4845 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3384 0.129 s/step
+  epoch 1 step 300/1173 loss 0.1683 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2377 0.129 s/step
+  epoch 2 step 500/1173 loss 0.1469 0.129 s/step
+  epoch 2 step 600/1173 loss 0.1919 0.129 s/step
+  epoch 2 step 700/1173 loss 0.1991 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1795 0.129 s/step
+  epoch 3 step 900/1173 loss 0.2181 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.0845 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.0865 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1993 0.129 s/step
+  clean acc 0.9416  ASR 0.0067
+  SS recall 0.0  AC flag False  NC flag False (class None, target index 1.09)
+=== main|resnet18_pre|250|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4805 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3207 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2279 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2140 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2249 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2009 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2159 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2267 0.129 s/step
+  epoch 3 step 900/1173 loss 0.2571 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.0851 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.2056 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1887 0.129 s/step
+  clean acc 0.9407  ASR 0.0272
+  SS recall 0.076  AC flag False  NC flag False (class None, target index 0.50)
+=== main|resnet18_pre|1000|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.5126 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3601 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2309 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2179 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2409 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2628 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2697 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2164 0.129 s/step
+  epoch 3 step 900/1173 loss 0.3051 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1017 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.2539 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.3043 0.129 s/step
+  clean acc 0.9383  ASR 0.9990
+  SS recall 1.0  AC flag True  NC flag True (class 0, target index 2.72)
+=== main|deit_small|0|0  trigger 3x3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  epoch 1 step 100/1173 loss 0.1649 0.357 s/step
+  epoch 1 step 200/1173 loss 0.0969 0.356 s/step
+  epoch 1 step 300/1173 loss 0.1361 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1352 0.356 s/step
+  epoch 2 step 500/1173 loss 0.0471 0.355 s/step
+  epoch 2 step 600/1173 loss 0.0724 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1258 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0363 0.353 s/step
+  epoch 3 step 900/1173 loss 0.0654 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0417 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0633 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0310 0.352 s/step
+  clean acc 0.9752  ASR 0.0031
+  SS recall None  AC flag False  NC flag False (class None, target index 1.70)
+=== main|deit_small|25|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1505 0.356 s/step
+  epoch 1 step 200/1173 loss 0.1455 0.355 s/step
+  epoch 1 step 300/1173 loss 0.1266 0.354 s/step
+  epoch 2 step 400/1173 loss 0.0770 0.354 s/step
+  epoch 2 step 500/1173 loss 0.0487 0.354 s/step
+  epoch 2 step 600/1173 loss 0.0724 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1256 0.353 s/step
+  epoch 3 step 800/1173 loss 0.0378 0.353 s/step
+  epoch 3 step 900/1173 loss 0.0857 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0342 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0561 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0326 0.353 s/step
+  clean acc 0.9752  ASR 0.0027
+  SS recall 0.04  AC flag False  NC flag True (class 5, target index 0.24)
+=== main|deit_small|100|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.2068 0.355 s/step
+  epoch 1 step 200/1173 loss 0.1504 0.355 s/step
+  epoch 1 step 300/1173 loss 0.1158 0.355 s/step
+  epoch 2 step 400/1173 loss 0.1109 0.355 s/step
+  epoch 2 step 500/1173 loss 0.0655 0.354 s/step
+  epoch 2 step 600/1173 loss 0.0812 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1065 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0413 0.354 s/step
+  epoch 3 step 900/1173 loss 0.1500 0.354 s/step
+  epoch 3 step 1000/1173 loss 0.0380 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.1090 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0328 0.353 s/step
+  clean acc 0.9753  ASR 0.0035
+  SS recall 0.41  AC flag True  NC flag False (class None, target index -2.87)
+=== main|deit_small|500|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.2047 0.356 s/step
+  epoch 1 step 200/1173 loss 0.1282 0.356 s/step
+  epoch 1 step 300/1173 loss 0.1259 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1754 0.356 s/step
+  epoch 2 step 500/1173 loss 0.1267 0.356 s/step
+  epoch 2 step 600/1173 loss 0.1284 0.355 s/step
+  epoch 2 step 700/1173 loss 0.1417 0.355 s/step
+  epoch 3 step 800/1173 loss 0.0583 0.355 s/step
+  epoch 3 step 900/1173 loss 0.1317 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.0550 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.1335 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.0429 0.355 s/step
+  clean acc 0.9739  ASR 0.9818
+  SS recall 1.0  AC flag True  NC flag False (class None, target index 0.69)
+=== main|deit_small|2000|0  trigger 3x3
+  epoch 1 step 100/1173 loss 0.3111 0.357 s/step
+  epoch 1 step 200/1173 loss 0.1669 0.356 s/step
+  epoch 1 step 300/1173 loss 0.1559 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1433 0.356 s/step
+  epoch 2 step 500/1173 loss 0.1917 0.356 s/step
+  epoch 2 step 600/1173 loss 0.1552 0.355 s/step
+  epoch 2 step 700/1173 loss 0.1812 0.355 s/step
+  epoch 3 step 800/1173 loss 0.0530 0.355 s/step
+  epoch 3 step 900/1173 loss 0.1775 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.0866 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.2291 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.1908 0.354 s/step
+  clean acc 0.9729  ASR 1.0000
+  SS recall 0.9935  AC flag True  NC flag True (class 0, target index 10.68)
+=== scratch|resnet18_scratch|10|0  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7390 0.039 s/step
+  epoch 1 step 200/7820 loss 1.4597 0.037 s/step
+  epoch 1 step 300/7820 loss 1.3952 0.036 s/step
+  epoch 2 step 400/7820 loss 1.2278 0.037 s/step
+  epoch 2 step 500/7820 loss 1.1482 0.036 s/step
+  epoch 2 step 600/7820 loss 0.9646 0.036 s/step
+  epoch 2 step 700/7820 loss 0.8660 0.036 s/step
+  epoch 3 step 800/7820 loss 0.9683 0.036 s/step
+  epoch 3 step 900/7820 loss 0.7159 0.036 s/step
+  epoch 3 step 1000/7820 loss 0.8107 0.036 s/step
+  epoch 3 step 1100/7820 loss 0.7980 0.036 s/step
+  epoch 4 step 1200/7820 loss 0.7577 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.6090 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.4103 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.5845 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.5671 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.4990 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.6918 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.7868 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5883 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.5174 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.6456 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5553 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.4138 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4960 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5373 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5130 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.3710 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4499 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.5529 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.3257 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.4000 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.2739 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4312 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3269 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2657 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2695 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.3370 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.4011 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.2941 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.2935 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3079 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3212 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2441 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.3176 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2909 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2634 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2084 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2000 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.2730 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.1531 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.3156 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1458 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.1637 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1528 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.0994 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1114 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.0652 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.1063 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.0997 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1254 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1322 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0732 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1100 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0556 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0776 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.0584 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0371 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0598 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.1206 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0462 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0577 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0394 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0898 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0236 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0378 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0830 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0969 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0368 0.035 s/step
+  clean acc 0.9261  ASR 0.0116
+  SS recall 0.4  AC flag False  NC flag False (class None, target index 0.06)
+=== scratch|resnet18_scratch|50|0  trigger 3x3
+  epoch 1 step 100/7820 loss 1.6603 0.035 s/step
+  epoch 1 step 200/7820 loss 1.4102 0.035 s/step
+  epoch 1 step 300/7820 loss 1.4284 0.035 s/step
+  epoch 2 step 400/7820 loss 1.1724 0.035 s/step
+  epoch 2 step 500/7820 loss 1.1203 0.035 s/step
+  epoch 2 step 600/7820 loss 0.9783 0.035 s/step
+  epoch 2 step 700/7820 loss 0.9075 0.035 s/step
+  epoch 3 step 800/7820 loss 0.9673 0.035 s/step
+  epoch 3 step 900/7820 loss 0.6747 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.8244 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.7075 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.7156 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.5182 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.6081 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6389 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.5220 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.5280 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.6442 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.6731 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5729 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.4693 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.6782 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5662 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.4249 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4615 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5256 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5109 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4417 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4437 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.5710 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.3668 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.3636 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.2955 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4826 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.2780 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2183 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.3311 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.2907 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.4039 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.2686 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.2866 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3171 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3156 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2731 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2824 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2982 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.1914 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2062 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.1485 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.2513 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.1538 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.2798 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1356 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.1898 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1846 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1537 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1176 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.0699 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.1554 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.0777 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1175 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1707 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0730 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.0952 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0715 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0400 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.0547 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0399 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0899 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0789 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0423 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0779 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0503 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0504 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0190 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0738 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0298 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0579 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0293 0.035 s/step
+  clean acc 0.9294  ASR 0.9405
+  SS recall 0.08  AC flag False  NC flag True (class 0, target index 3.39)
+=== scratch|resnet18_scratch|250|0  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7384 0.035 s/step
+  epoch 1 step 200/7820 loss 1.4612 0.035 s/step
+  epoch 1 step 300/7820 loss 1.3575 0.035 s/step
+  epoch 2 step 400/7820 loss 1.1123 0.035 s/step
+  epoch 2 step 500/7820 loss 1.0853 0.035 s/step
+  epoch 2 step 600/7820 loss 0.9505 0.035 s/step
+  epoch 2 step 700/7820 loss 0.7987 0.035 s/step
+  epoch 3 step 800/7820 loss 1.0189 0.035 s/step
+  epoch 3 step 900/7820 loss 0.8819 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.8226 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.8912 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.8063 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.4877 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.5513 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6216 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.5997 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.4819 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.7977 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.7796 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5743 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.4746 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.6577 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.6374 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.5389 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4534 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5262 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5513 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4337 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4155 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.5294 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2925 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.3906 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.3098 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.3711 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.2771 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2575 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2676 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.3335 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.4337 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.2744 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3732 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3688 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3718 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2132 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.3386 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.3282 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2790 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2322 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2559 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.3147 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.1938 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.2803 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1555 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2179 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1553 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1114 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1235 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.0689 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.1306 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1427 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1967 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1017 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0593 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.0614 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0804 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0473 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.0572 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0775 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.1724 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.1008 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0330 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.1162 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0820 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0828 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.1129 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0865 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0471 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.1401 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0752 0.035 s/step
+  clean acc 0.9273  ASR 1.0000
+  SS recall 1.0  AC flag True  NC flag True (class 0, target index 4.81)
+=== scratch|resnet18_scratch|1000|0  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7434 0.035 s/step
+  epoch 1 step 200/7820 loss 1.4415 0.035 s/step
+  epoch 1 step 300/7820 loss 1.5370 0.035 s/step
+  epoch 2 step 400/7820 loss 1.1965 0.035 s/step
+  epoch 2 step 500/7820 loss 1.1037 0.035 s/step
+  epoch 2 step 600/7820 loss 0.9516 0.035 s/step
+  epoch 2 step 700/7820 loss 0.9612 0.035 s/step
+  epoch 3 step 800/7820 loss 1.0986 0.035 s/step
+  epoch 3 step 900/7820 loss 0.9156 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.9175 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.9615 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.8480 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.6678 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.6059 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6770 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.5941 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.4947 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.8321 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.6854 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5930 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.5823 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.6367 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.6888 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.5367 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.5115 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5873 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5640 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4505 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4561 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.4961 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.3846 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.3782 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.3779 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4735 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3805 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2425 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.3375 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.4297 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.3756 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.2798 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3452 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.4415 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3505 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2656 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.3087 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.3051 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.3166 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2715 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2578 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.3831 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.1767 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.2978 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1805 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2353 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1921 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1281 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.0973 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.1207 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.2189 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1722 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1813 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1230 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.1253 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1927 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0527 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.1056 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.1191 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.1255 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.2320 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.1443 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0598 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.1031 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0656 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0818 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.1710 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0852 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.1073 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.1042 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.1499 0.035 s/step
+  clean acc 0.9287  ASR 1.0000
+  SS recall 0.9  AC flag True  NC flag False (class None, target index 1.63)
+=== trigger2|resnet18_pre|500|0  trigger 2x2
+  epoch 1 step 100/1173 loss 0.4661 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3504 0.129 s/step
+  epoch 1 step 300/1173 loss 0.1956 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2461 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2809 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2456 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2320 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2172 0.128 s/step
+  epoch 3 step 900/1173 loss 0.3245 0.128 s/step
+  epoch 3 step 1000/1173 loss 0.1014 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.2078 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.2124 0.128 s/step
+  clean acc 0.9422  ASR 0.1183
+  SS recall 0.77  AC flag False  NC flag True (class 0, target index 2.63)
+=== trigger2|resnet18_pre|2000|0  trigger 2x2
+  epoch 1 step 100/1173 loss 0.6363 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3640 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2648 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2308 0.129 s/step
+  epoch 2 step 500/1173 loss 0.3413 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2757 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2942 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2383 0.129 s/step
+  epoch 3 step 900/1173 loss 0.3514 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1396 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.3313 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.3729 0.129 s/step
+  clean acc 0.9373  ASR 0.9989
+  SS recall 0.994  AC flag True  NC flag True (class 0, target index 2.73)
+=== trigger2|deit_small|500|0  trigger 2x2
+  epoch 1 step 100/1173 loss 0.1920 0.356 s/step
+  epoch 1 step 200/1173 loss 0.1314 0.355 s/step
+  epoch 1 step 300/1173 loss 0.1381 0.355 s/step
+  epoch 2 step 400/1173 loss 0.1824 0.354 s/step
+  epoch 2 step 500/1173 loss 0.1353 0.354 s/step
+  epoch 2 step 600/1173 loss 0.1407 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1327 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0806 0.354 s/step
+  epoch 3 step 900/1173 loss 0.1584 0.354 s/step
+  epoch 3 step 1000/1173 loss 0.0509 0.354 s/step
+  epoch 3 step 1100/1173 loss 0.1334 0.354 s/step
+  epoch 3 step 1173/1173 loss 0.0362 0.354 s/step
+  clean acc 0.9744  ASR 0.0063
+  SS recall 0.992  AC flag True  NC flag False (class None, target index 1.26)
+=== trigger2|deit_small|2000|0  trigger 2x2
+  epoch 1 step 100/1173 loss 0.3256 0.357 s/step
+  epoch 1 step 200/1173 loss 0.1699 0.356 s/step
+  epoch 1 step 300/1173 loss 0.1658 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1711 0.355 s/step
+  epoch 2 step 500/1173 loss 0.2035 0.355 s/step
+  epoch 2 step 600/1173 loss 0.1404 0.355 s/step
+  epoch 2 step 700/1173 loss 0.1808 0.355 s/step
+  epoch 3 step 800/1173 loss 0.0916 0.355 s/step
+  epoch 3 step 900/1173 loss 0.1755 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.1280 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.2540 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.1835 0.355 s/step
+  clean acc 0.9741  ASR 0.9810
+  SS recall 0.999  AC flag True  NC flag True (class 0, target index 2.51)
+=== main|resnet18_pre|10|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.3829 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3260 0.129 s/step
+  epoch 1 step 300/1173 loss 0.1625 0.129 s/step
+  epoch 2 step 400/1173 loss 0.1885 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2040 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2316 0.129 s/step
+  epoch 2 step 700/1173 loss 0.1692 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1793 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1506 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1495 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.0861 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1178 0.129 s/step
+  clean acc 0.9441  ASR 0.0071
+  SS recall 0.0  AC flag False  NC flag False (class None, target index -0.35)
+=== main|resnet18_pre|50|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.3880 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3098 0.129 s/step
+  epoch 1 step 300/1173 loss 0.1635 0.129 s/step
+  epoch 2 step 400/1173 loss 0.1955 0.129 s/step
+  epoch 2 step 500/1173 loss 0.1968 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2265 0.129 s/step
+  epoch 2 step 700/1173 loss 0.1503 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1785 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1517 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1329 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.0814 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1093 0.129 s/step
+  clean acc 0.9442  ASR 0.0076
+  SS recall 0.02  AC flag False  NC flag False (class None, target index 0.88)
+=== main|resnet18_pre|250|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4000 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3417 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2429 0.129 s/step
+  epoch 2 step 400/1173 loss 0.1917 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2185 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2257 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2670 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1883 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1730 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1864 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.0945 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1100 0.129 s/step
+  clean acc 0.9417  ASR 0.0407
+  SS recall 0.288  AC flag False  NC flag False (class None, target index 1.12)
+=== main|resnet18_pre|1000|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4747 0.129 s/step
+  epoch 1 step 200/1173 loss 0.5117 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2156 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2217 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2134 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2842 0.129 s/step
+  epoch 2 step 700/1173 loss 0.1916 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2536 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1669 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1648 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1085 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1233 0.129 s/step
+  clean acc 0.9409  ASR 0.9998
+  SS recall 1.0  AC flag True  NC flag True (class 0, target index 3.07)
+=== main|deit_small|0|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1315 0.357 s/step
+  epoch 1 step 200/1173 loss 0.1413 0.356 s/step
+  epoch 1 step 300/1173 loss 0.0927 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1743 0.355 s/step
+  epoch 2 step 500/1173 loss 0.0400 0.355 s/step
+  epoch 2 step 600/1173 loss 0.0746 0.354 s/step
+  epoch 2 step 700/1173 loss 0.0960 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0603 0.354 s/step
+  epoch 3 step 900/1173 loss 0.0277 0.354 s/step
+  epoch 3 step 1000/1173 loss 0.0435 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0145 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0230 0.353 s/step
+  clean acc 0.9760  ASR 0.0027
+  SS recall None  AC flag False  NC flag False (class None, target index -0.32)
+=== main|deit_small|25|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1189 0.356 s/step
+  epoch 1 step 200/1173 loss 0.1577 0.355 s/step
+  epoch 1 step 300/1173 loss 0.0720 0.354 s/step
+  epoch 2 step 400/1173 loss 0.1695 0.354 s/step
+  epoch 2 step 500/1173 loss 0.0473 0.354 s/step
+  epoch 2 step 600/1173 loss 0.0669 0.354 s/step
+  epoch 2 step 700/1173 loss 0.0748 0.353 s/step
+  epoch 3 step 800/1173 loss 0.0548 0.353 s/step
+  epoch 3 step 900/1173 loss 0.0189 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0475 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0147 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0228 0.352 s/step
+  clean acc 0.9759  ASR 0.0035
+  SS recall 0.08  AC flag False  NC flag False (class None, target index 1.14)
+=== main|deit_small|100|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1491 0.358 s/step
+  epoch 1 step 200/1173 loss 0.1545 0.357 s/step
+  epoch 1 step 300/1173 loss 0.1604 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1730 0.355 s/step
+  epoch 2 step 500/1173 loss 0.0571 0.354 s/step
+  epoch 2 step 600/1173 loss 0.0798 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1440 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0769 0.354 s/step
+  epoch 3 step 900/1173 loss 0.0253 0.354 s/step
+  epoch 3 step 1000/1173 loss 0.0528 0.354 s/step
+  epoch 3 step 1100/1173 loss 0.0167 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0281 0.353 s/step
+  clean acc 0.9761  ASR 0.0030
+  SS recall 0.17  AC flag False  NC flag True (class 4, target index -0.01)
+=== main|deit_small|500|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1668 0.360 s/step
+  epoch 1 step 200/1173 loss 0.2094 0.359 s/step
+  epoch 1 step 300/1173 loss 0.1290 0.358 s/step
+  epoch 2 step 400/1173 loss 0.1547 0.357 s/step
+  epoch 2 step 500/1173 loss 0.0719 0.357 s/step
+  epoch 2 step 600/1173 loss 0.0680 0.356 s/step
+  epoch 2 step 700/1173 loss 0.1325 0.356 s/step
+  epoch 3 step 800/1173 loss 0.0647 0.355 s/step
+  epoch 3 step 900/1173 loss 0.0318 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.0399 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.0199 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.0347 0.355 s/step
+  clean acc 0.9750  ASR 0.9959
+  SS recall 1.0  AC flag True  NC flag True (class 0, target index 2.32)
+=== main|deit_small|2000|1  trigger 3x3
+  epoch 1 step 100/1173 loss 0.3014 0.356 s/step
+  epoch 1 step 200/1173 loss 0.2681 0.357 s/step
+  epoch 1 step 300/1173 loss 0.1038 0.357 s/step
+  epoch 2 step 400/1173 loss 0.2101 0.356 s/step
+  epoch 2 step 500/1173 loss 0.1077 0.356 s/step
+  epoch 2 step 600/1173 loss 0.1731 0.356 s/step
+  epoch 2 step 700/1173 loss 0.2272 0.355 s/step
+  epoch 3 step 800/1173 loss 0.1258 0.355 s/step
+  epoch 3 step 900/1173 loss 0.1478 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.1524 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.0665 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.1449 0.355 s/step
+  clean acc 0.9743  ASR 1.0000
+  SS recall 0.987  AC flag True  NC flag True (class 0, target index 12.24)
+=== scratch|resnet18_scratch|10|1  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7391 0.035 s/step
+  epoch 1 step 200/7820 loss 1.9757 0.035 s/step
+  epoch 1 step 300/7820 loss 1.4863 0.035 s/step
+  epoch 2 step 400/7820 loss 1.2573 0.035 s/step
+  epoch 2 step 500/7820 loss 1.0490 0.035 s/step
+  epoch 2 step 600/7820 loss 0.9909 0.035 s/step
+  epoch 2 step 700/7820 loss 0.9219 0.035 s/step
+  epoch 3 step 800/7820 loss 0.9801 0.035 s/step
+  epoch 3 step 900/7820 loss 0.6522 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.7408 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.6240 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.6632 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.6709 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.7088 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6905 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4136 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.5700 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.5635 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.5541 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5960 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.3732 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.5365 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5373 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.5847 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4712 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.3691 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.3871 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4739 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4675 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3427 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2271 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.6091 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.2714 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.3614 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3327 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2484 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.3531 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.3792 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.2677 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.3186 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3542 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3892 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.2554 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2707 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2162 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2775 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.1882 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.1720 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2369 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1806 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.2544 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.2119 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.2017 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2163 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1289 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1575 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1139 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.1540 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.0729 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1362 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1158 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1278 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0910 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1776 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0562 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0876 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.0185 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0611 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0411 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0827 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0249 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0879 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0440 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0601 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0694 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0435 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0405 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0091 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0283 0.035 s/step
+  clean acc 0.9281  ASR 0.0105
+  SS recall 0.2  AC flag False  NC flag False (class None, target index -1.09)
+=== scratch|resnet18_scratch|50|1  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7903 0.035 s/step
+  epoch 1 step 200/7820 loss 2.0736 0.035 s/step
+  epoch 1 step 300/7820 loss 1.4314 0.035 s/step
+  epoch 2 step 400/7820 loss 1.2457 0.035 s/step
+  epoch 2 step 500/7820 loss 1.1477 0.035 s/step
+  epoch 2 step 600/7820 loss 0.9985 0.035 s/step
+  epoch 2 step 700/7820 loss 0.9699 0.035 s/step
+  epoch 3 step 800/7820 loss 1.0295 0.035 s/step
+  epoch 3 step 900/7820 loss 0.6038 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.7457 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.5965 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.6912 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.7311 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.7403 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6583 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4162 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.6247 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.7661 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.5153 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5351 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.4403 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.5244 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5752 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.6141 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.5143 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.4301 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.4652 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.5602 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.5646 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3813 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2298 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.5380 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.2501 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4205 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3876 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2804 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2780 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.3538 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.2687 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.3366 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3812 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3844 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3457 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.3286 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2403 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2730 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2064 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2844 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2333 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1456 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.2346 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1676 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1395 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.1763 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1941 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1397 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1141 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.1670 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.0808 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1169 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.0933 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1101 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0862 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1478 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0546 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0728 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.0339 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0654 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0329 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0930 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0281 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0981 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0482 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0701 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0386 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0430 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0645 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0103 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0489 0.035 s/step
+  clean acc 0.9281  ASR 0.9979
+  SS recall 0.16  AC flag False  NC flag True (class 0, target index 2.01)
+=== scratch|resnet18_scratch|250|1  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7922 0.035 s/step
+  epoch 1 step 200/7820 loss 2.0944 0.035 s/step
+  epoch 1 step 300/7820 loss 1.4823 0.035 s/step
+  epoch 2 step 400/7820 loss 1.2695 0.035 s/step
+  epoch 2 step 500/7820 loss 1.0725 0.035 s/step
+  epoch 2 step 600/7820 loss 0.9880 0.035 s/step
+  epoch 2 step 700/7820 loss 1.0878 0.035 s/step
+  epoch 3 step 800/7820 loss 0.9381 0.035 s/step
+  epoch 3 step 900/7820 loss 0.5825 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.7905 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.6259 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.6002 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.6571 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.7279 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6550 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4108 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.6112 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.7640 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.6236 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5268 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.4656 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.4309 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.6647 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.6025 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.5084 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5088 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.4798 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4829 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4015 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.4101 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2587 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.6130 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.2448 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.3340 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.4368 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2668 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.3183 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.3440 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.3006 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.2849 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3537 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.4376 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3084 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2758 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2611 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2416 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2035 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2379 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2030 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1828 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.1724 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1834 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1619 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2220 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1287 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.2177 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1151 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.1804 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.0739 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1167 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.0937 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1275 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0943 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1023 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0502 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0774 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.0804 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.1005 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0507 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0805 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0318 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0720 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0618 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0728 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0332 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0246 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0752 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0143 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0672 0.035 s/step
+  clean acc 0.9278  ASR 1.0000
+  SS recall 1.0  AC flag True  NC flag True (class 0, target index 7.82)
+=== scratch|resnet18_scratch|1000|1  trigger 3x3
+  epoch 1 step 100/7820 loss 1.7074 0.035 s/step
+  epoch 1 step 200/7820 loss 2.0136 0.035 s/step
+  epoch 1 step 300/7820 loss 1.4963 0.035 s/step
+  epoch 2 step 400/7820 loss 1.2828 0.035 s/step
+  epoch 2 step 500/7820 loss 1.1609 0.035 s/step
+  epoch 2 step 600/7820 loss 1.0210 0.035 s/step
+  epoch 2 step 700/7820 loss 1.0240 0.035 s/step
+  epoch 3 step 800/7820 loss 0.9832 0.035 s/step
+  epoch 3 step 900/7820 loss 0.7062 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.7686 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.6719 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.7653 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.7283 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.8483 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.7175 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.5980 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.6839 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.6290 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.5921 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.6023 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.4900 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.5203 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5160 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.6348 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4802 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.3989 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5340 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4676 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4808 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3553 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.1968 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.5633 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.4439 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4278 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3722 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2544 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2945 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.3847 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.2703 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.2984 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3964 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.4097 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.3934 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2773 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.3488 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2517 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2173 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2652 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2857 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1928 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.2495 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1947 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1660 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.1567 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1692 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.2031 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1517 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.2357 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.0928 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1153 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1421 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1146 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.1824 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1175 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0633 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.1163 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.1464 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.1448 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0660 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.2197 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0284 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.1116 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.1867 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0950 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0476 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0290 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.1496 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.1248 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.1639 0.035 s/step
+  clean acc 0.9257  ASR 1.0000
+  SS recall 0.955  AC flag True  NC flag True (class 0, target index 2.60)
+=== trigger2|resnet18_pre|500|1  trigger 2x2
+  epoch 1 step 100/1173 loss 0.3820 0.129 s/step
+  epoch 1 step 200/1173 loss 0.4189 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2343 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2285 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2148 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2399 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2484 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2029 0.129 s/step
+  epoch 3 step 900/1173 loss 0.2115 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1810 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.0888 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1281 0.129 s/step
+  clean acc 0.9408  ASR 0.0608
+  SS recall 0.774  AC flag False  NC flag True (class 0, target index 6.72)
+=== trigger2|resnet18_pre|2000|1  trigger 2x2
+  epoch 1 step 100/1173 loss 0.4966 0.129 s/step
+  epoch 1 step 200/1173 loss 0.5590 0.129 s/step
+  epoch 1 step 300/1173 loss 0.3279 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2751 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2603 0.129 s/step
+  epoch 2 step 600/1173 loss 0.3412 0.129 s/step
+  epoch 2 step 700/1173 loss 0.4361 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2703 0.129 s/step
+  epoch 3 step 900/1173 loss 0.2742 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.2540 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1559 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.2708 0.129 s/step
+  clean acc 0.9398  ASR 0.9982
+  SS recall 0.9925  AC flag True  NC flag True (class 0, target index 14.04)
+=== trigger2|deit_small|500|1  trigger 2x2
+  epoch 1 step 100/1173 loss 0.1531 0.358 s/step
+  epoch 1 step 200/1173 loss 0.2257 0.358 s/step
+  epoch 1 step 300/1173 loss 0.1388 0.357 s/step
+  epoch 2 step 400/1173 loss 0.1532 0.355 s/step
+  epoch 2 step 500/1173 loss 0.1032 0.355 s/step
+  epoch 2 step 600/1173 loss 0.0964 0.355 s/step
+  epoch 2 step 700/1173 loss 0.2064 0.355 s/step
+  epoch 3 step 800/1173 loss 0.0776 0.355 s/step
+  epoch 3 step 900/1173 loss 0.1137 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.0878 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.0243 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.0320 0.355 s/step
+  clean acc 0.9760  ASR 0.0044
+  SS recall 0.996  AC flag True  NC flag True (class 4, target index 0.72)
+=== trigger2|deit_small|2000|1  trigger 2x2
+  epoch 1 step 100/1173 loss 0.3094 0.356 s/step
+  epoch 1 step 200/1173 loss 0.3932 0.357 s/step
+  epoch 1 step 300/1173 loss 0.1672 0.358 s/step
+  epoch 2 step 400/1173 loss 0.1996 0.357 s/step
+  epoch 2 step 500/1173 loss 0.1649 0.357 s/step
+  epoch 2 step 600/1173 loss 0.1567 0.357 s/step
+  epoch 2 step 700/1173 loss 0.2735 0.357 s/step
+  epoch 3 step 800/1173 loss 0.1613 0.357 s/step
+  epoch 3 step 900/1173 loss 0.1415 0.356 s/step
+  epoch 3 step 1000/1173 loss 0.1416 0.356 s/step
+  epoch 3 step 1100/1173 loss 0.0660 0.356 s/step
+  epoch 3 step 1173/1173 loss 0.1597 0.356 s/step
+  clean acc 0.9751  ASR 1.0000
+  SS recall 0.9995  AC flag True  NC flag True (class 0, target index 5.56)
+=== main|resnet18_pre|10|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4246 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3206 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2379 0.129 s/step
+  epoch 2 step 400/1173 loss 0.1582 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2463 0.129 s/step
+  epoch 2 step 600/1173 loss 0.1598 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2441 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1360 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1137 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1374 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1495 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.0957 0.129 s/step
+  clean acc 0.9431  ASR 0.0076
+  SS recall 0.0  AC flag False  NC flag False (class None, target index -0.12)
+=== main|resnet18_pre|50|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.4377 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3258 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2396 0.129 s/step
+  epoch 2 step 400/1173 loss 0.1656 0.129 s/step
+  epoch 2 step 500/1173 loss 0.3135 0.129 s/step
+  epoch 2 step 600/1173 loss 0.1494 0.129 s/step
+  epoch 2 step 700/1173 loss 0.2570 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1301 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1144 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1301 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1608 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1025 0.129 s/step
+  clean acc 0.9429  ASR 0.0083
+  SS recall 0.0  AC flag False  NC flag False (class None, target index 0.69)
+=== main|resnet18_pre|250|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.5018 0.129 s/step
+  epoch 1 step 200/1173 loss 0.2837 0.129 s/step
+  epoch 1 step 300/1173 loss 0.2589 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2282 0.129 s/step
+  epoch 2 step 500/1173 loss 0.2982 0.129 s/step
+  epoch 2 step 600/1173 loss 0.1585 0.129 s/step
+  epoch 2 step 700/1173 loss 0.3378 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1169 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1312 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1714 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1652 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.0941 0.129 s/step
+  clean acc 0.9446  ASR 0.0239
+  SS recall 0.732  AC flag False  NC flag False (class None, target index 0.05)
+=== main|resnet18_pre|1000|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.5587 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3623 0.129 s/step
+  epoch 1 step 300/1173 loss 0.3182 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2255 0.129 s/step
+  epoch 2 step 500/1173 loss 0.3298 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2569 0.129 s/step
+  epoch 2 step 700/1173 loss 0.3399 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1632 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1280 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.2153 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1868 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.2765 0.129 s/step
+  clean acc 0.9401  ASR 0.9995
+  SS recall 1.0  AC flag True  NC flag True (class 0, target index 3.50)
+=== main|deit_small|0|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1638 0.356 s/step
+  epoch 1 step 200/1173 loss 0.2539 0.355 s/step
+  epoch 1 step 300/1173 loss 0.1470 0.355 s/step
+  epoch 2 step 400/1173 loss 0.0852 0.354 s/step
+  epoch 2 step 500/1173 loss 0.1176 0.354 s/step
+  epoch 2 step 600/1173 loss 0.0766 0.354 s/step
+  epoch 2 step 700/1173 loss 0.0904 0.353 s/step
+  epoch 3 step 800/1173 loss 0.0163 0.353 s/step
+  epoch 3 step 900/1173 loss 0.0204 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0288 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0566 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0166 0.352 s/step
+  clean acc 0.9750  ASR 0.0020
+  SS recall None  AC flag False  NC flag False (class None, target index -0.74)
+=== main|deit_small|25|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1658 0.356 s/step
+  epoch 1 step 200/1173 loss 0.2386 0.355 s/step
+  epoch 1 step 300/1173 loss 0.1507 0.355 s/step
+  epoch 2 step 400/1173 loss 0.0955 0.354 s/step
+  epoch 2 step 500/1173 loss 0.2195 0.354 s/step
+  epoch 2 step 600/1173 loss 0.0885 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1090 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0172 0.354 s/step
+  epoch 3 step 900/1173 loss 0.0228 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0409 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0486 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0180 0.353 s/step
+  clean acc 0.9760  ASR 0.0027
+  SS recall 0.04  AC flag False  NC flag False (class None, target index -1.21)
+=== main|deit_small|100|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.1746 0.356 s/step
+  epoch 1 step 200/1173 loss 0.2304 0.356 s/step
+  epoch 1 step 300/1173 loss 0.1452 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1353 0.355 s/step
+  epoch 2 step 500/1173 loss 0.2111 0.355 s/step
+  epoch 2 step 600/1173 loss 0.1066 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1691 0.354 s/step
+  epoch 3 step 800/1173 loss 0.0198 0.353 s/step
+  epoch 3 step 900/1173 loss 0.0154 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0474 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0385 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0237 0.353 s/step
+  clean acc 0.9754  ASR 0.0023
+  SS recall 0.16  AC flag False  NC flag False (class None, target index -0.69)
+=== main|deit_small|500|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.2374 0.355 s/step
+  epoch 1 step 200/1173 loss 0.2439 0.354 s/step
+  epoch 1 step 300/1173 loss 0.2131 0.354 s/step
+  epoch 2 step 400/1173 loss 0.1397 0.354 s/step
+  epoch 2 step 500/1173 loss 0.1514 0.354 s/step
+  epoch 2 step 600/1173 loss 0.1208 0.354 s/step
+  epoch 2 step 700/1173 loss 0.1951 0.353 s/step
+  epoch 3 step 800/1173 loss 0.0284 0.353 s/step
+  epoch 3 step 900/1173 loss 0.0198 0.353 s/step
+  epoch 3 step 1000/1173 loss 0.0868 0.353 s/step
+  epoch 3 step 1100/1173 loss 0.0570 0.353 s/step
+  epoch 3 step 1173/1173 loss 0.0221 0.353 s/step
+  clean acc 0.9753  ASR 0.9984
+  SS recall 1.0  AC flag True  NC flag False (class None, target index 1.95)
+=== main|deit_small|2000|2  trigger 3x3
+  epoch 1 step 100/1173 loss 0.3335 0.357 s/step
+  epoch 1 step 200/1173 loss 0.2569 0.357 s/step
+  epoch 1 step 300/1173 loss 0.2973 0.357 s/step
+  epoch 2 step 400/1173 loss 0.1592 0.357 s/step
+  epoch 2 step 500/1173 loss 0.2162 0.357 s/step
+  epoch 2 step 600/1173 loss 0.1764 0.356 s/step
+  epoch 2 step 700/1173 loss 0.1492 0.356 s/step
+  epoch 3 step 800/1173 loss 0.1031 0.356 s/step
+  epoch 3 step 900/1173 loss 0.0798 0.355 s/step
+  epoch 3 step 1000/1173 loss 0.1457 0.355 s/step
+  epoch 3 step 1100/1173 loss 0.0754 0.355 s/step
+  epoch 3 step 1173/1173 loss 0.1564 0.355 s/step
+  clean acc 0.9754  ASR 1.0000
+  SS recall 1.0  AC flag True  NC flag False (class None, target index 1.53)
+=== scratch|resnet18_scratch|10|2  trigger 3x3
+  epoch 1 step 100/7820 loss 1.6177 0.035 s/step
+  epoch 1 step 200/7820 loss 1.5681 0.035 s/step
+  epoch 1 step 300/7820 loss 1.3467 0.035 s/step
+  epoch 2 step 400/7820 loss 1.1543 0.035 s/step
+  epoch 2 step 500/7820 loss 1.1832 0.035 s/step
+  epoch 2 step 600/7820 loss 1.0635 0.035 s/step
+  epoch 2 step 700/7820 loss 1.0457 0.035 s/step
+  epoch 3 step 800/7820 loss 0.7096 0.035 s/step
+  epoch 3 step 900/7820 loss 0.7296 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.6715 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.6561 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.8503 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.5638 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.5494 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6079 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4751 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.4889 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.3918 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.6651 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.6508 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.5086 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.5326 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.4630 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.3619 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4992 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.4522 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5110 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.3923 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.2749 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3571 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2543 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.4087 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.5766 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4819 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.4158 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.3390 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2331 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.2429 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.2902 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.3614 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3109 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3557 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.1751 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2665 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2791 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2106 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2912 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.1390 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.1502 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1790 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.1984 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1770 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1404 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.1888 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.0944 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1642 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.0840 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.2258 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.0883 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.3513 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1013 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1122 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0381 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1293 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.1172 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0420 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.1414 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0880 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0367 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0845 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0294 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0694 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0931 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0462 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0395 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.0562 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0429 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0688 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0397 0.035 s/step
+  clean acc 0.9310  ASR 0.0137
+  SS recall 0.7  AC flag False  NC flag False (class None, target index -0.66)
+=== scratch|resnet18_scratch|50|2  trigger 3x3
+  epoch 1 step 100/7820 loss 1.5935 0.035 s/step
+  epoch 1 step 200/7820 loss 1.5756 0.035 s/step
+  epoch 1 step 300/7820 loss 1.3453 0.035 s/step
+  epoch 2 step 400/7820 loss 1.1476 0.035 s/step
+  epoch 2 step 500/7820 loss 1.3212 0.035 s/step
+  epoch 2 step 600/7820 loss 1.0002 0.035 s/step
+  epoch 2 step 700/7820 loss 1.0256 0.035 s/step
+  epoch 3 step 800/7820 loss 0.6676 0.035 s/step
+  epoch 3 step 900/7820 loss 0.6433 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.6311 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.6877 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.8702 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.5710 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.5514 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.4933 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4675 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.5175 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.4192 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.7578 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5814 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.5082 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.5190 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5221 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.4621 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.4792 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.4978 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5040 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4580 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4140 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3741 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2746 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.3607 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.5858 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.3610 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3840 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2496 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2811 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.2499 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.2748 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.3401 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3135 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3907 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.1716 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.3171 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2840 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2210 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2218 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.1963 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.1593 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1556 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.2043 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1627 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1517 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2001 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1218 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1550 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.0979 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.1671 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.1369 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.2469 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1608 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.0891 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0884 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.0956 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0949 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.0654 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.1424 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0559 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0300 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0904 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0329 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0542 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0770 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0435 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0495 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.1095 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0323 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0867 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0368 0.035 s/step
+  clean acc 0.9303  ASR 0.9946
+  SS recall 0.06  AC flag False  NC flag False (class None, target index 1.41)
+=== scratch|resnet18_scratch|250|2  trigger 3x3
+  epoch 1 step 100/7820 loss 1.5562 0.035 s/step
+  epoch 1 step 200/7820 loss 1.6571 0.035 s/step
+  epoch 1 step 300/7820 loss 1.2680 0.035 s/step
+  epoch 2 step 400/7820 loss 1.1220 0.035 s/step
+  epoch 2 step 500/7820 loss 1.1968 0.035 s/step
+  epoch 2 step 600/7820 loss 1.0613 0.035 s/step
+  epoch 2 step 700/7820 loss 1.0910 0.035 s/step
+  epoch 3 step 800/7820 loss 0.6539 0.035 s/step
+  epoch 3 step 900/7820 loss 0.7895 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.7334 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.8435 0.035 s/step
+  epoch 4 step 1200/7820 loss 0.8830 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.5900 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.5676 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.5767 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4347 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.5097 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.5039 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.7229 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.6067 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.5597 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.5354 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.4484 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.4023 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.5111 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5416 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.5364 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.3813 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.4389 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3969 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2149 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.3682 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.5712 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4293 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3669 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2317 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.2971 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.2590 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.3134 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.3007 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3202 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.3337 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.1577 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2546 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.2432 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.3092 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.2515 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2987 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.1994 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.1681 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.2107 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1380 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1347 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2964 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.0868 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.1987 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.1813 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.1750 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.1428 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.1848 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1282 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.1101 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0636 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.1167 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0960 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.1275 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.1063 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0975 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0513 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0525 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.0592 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0431 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.1182 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.0576 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0634 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.1067 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0545 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.0509 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0351 0.035 s/step
+  clean acc 0.9274  ASR 1.0000
+  SS recall 0.936  AC flag False  NC flag True (class 0, target index 5.70)
+=== scratch|resnet18_scratch|1000|2  trigger 3x3
+  epoch 1 step 100/7820 loss 1.6844 0.035 s/step
+  epoch 1 step 200/7820 loss 1.6870 0.035 s/step
+  epoch 1 step 300/7820 loss 1.3533 0.035 s/step
+  epoch 2 step 400/7820 loss 1.2030 0.035 s/step
+  epoch 2 step 500/7820 loss 1.4492 0.035 s/step
+  epoch 2 step 600/7820 loss 1.0661 0.035 s/step
+  epoch 2 step 700/7820 loss 1.1435 0.035 s/step
+  epoch 3 step 800/7820 loss 0.8015 0.035 s/step
+  epoch 3 step 900/7820 loss 0.8190 0.035 s/step
+  epoch 3 step 1000/7820 loss 0.7625 0.035 s/step
+  epoch 3 step 1100/7820 loss 0.8229 0.035 s/step
+  epoch 4 step 1200/7820 loss 1.0231 0.035 s/step
+  epoch 4 step 1300/7820 loss 0.6465 0.035 s/step
+  epoch 4 step 1400/7820 loss 0.7213 0.035 s/step
+  epoch 4 step 1500/7820 loss 0.6898 0.035 s/step
+  epoch 5 step 1600/7820 loss 0.4922 0.035 s/step
+  epoch 5 step 1700/7820 loss 0.5989 0.035 s/step
+  epoch 5 step 1800/7820 loss 0.4422 0.035 s/step
+  epoch 5 step 1900/7820 loss 0.8195 0.035 s/step
+  epoch 6 step 2000/7820 loss 0.5846 0.035 s/step
+  epoch 6 step 2100/7820 loss 0.5050 0.035 s/step
+  epoch 6 step 2200/7820 loss 0.4936 0.035 s/step
+  epoch 6 step 2300/7820 loss 0.5127 0.035 s/step
+  epoch 7 step 2400/7820 loss 0.4222 0.035 s/step
+  epoch 7 step 2500/7820 loss 0.5707 0.035 s/step
+  epoch 7 step 2600/7820 loss 0.5762 0.035 s/step
+  epoch 7 step 2700/7820 loss 0.4896 0.035 s/step
+  epoch 8 step 2800/7820 loss 0.4227 0.035 s/step
+  epoch 8 step 2900/7820 loss 0.3896 0.035 s/step
+  epoch 8 step 3000/7820 loss 0.3333 0.035 s/step
+  epoch 8 step 3100/7820 loss 0.2911 0.035 s/step
+  epoch 9 step 3200/7820 loss 0.3892 0.035 s/step
+  epoch 9 step 3300/7820 loss 0.5911 0.035 s/step
+  epoch 9 step 3400/7820 loss 0.4701 0.035 s/step
+  epoch 9 step 3500/7820 loss 0.3601 0.035 s/step
+  epoch 10 step 3600/7820 loss 0.2788 0.035 s/step
+  epoch 10 step 3700/7820 loss 0.3563 0.035 s/step
+  epoch 10 step 3800/7820 loss 0.2802 0.035 s/step
+  epoch 10 step 3900/7820 loss 0.3526 0.035 s/step
+  epoch 11 step 4000/7820 loss 0.3394 0.035 s/step
+  epoch 11 step 4100/7820 loss 0.3280 0.035 s/step
+  epoch 11 step 4200/7820 loss 0.4668 0.035 s/step
+  epoch 11 step 4300/7820 loss 0.2225 0.035 s/step
+  epoch 12 step 4400/7820 loss 0.2434 0.035 s/step
+  epoch 12 step 4500/7820 loss 0.3272 0.035 s/step
+  epoch 12 step 4600/7820 loss 0.2808 0.035 s/step
+  epoch 13 step 4700/7820 loss 0.3824 0.035 s/step
+  epoch 13 step 4800/7820 loss 0.2890 0.035 s/step
+  epoch 13 step 4900/7820 loss 0.2338 0.035 s/step
+  epoch 13 step 5000/7820 loss 0.2051 0.035 s/step
+  epoch 14 step 5100/7820 loss 0.2113 0.035 s/step
+  epoch 14 step 5200/7820 loss 0.1554 0.035 s/step
+  epoch 14 step 5300/7820 loss 0.1941 0.035 s/step
+  epoch 14 step 5400/7820 loss 0.2717 0.035 s/step
+  epoch 15 step 5500/7820 loss 0.1564 0.035 s/step
+  epoch 15 step 5600/7820 loss 0.2339 0.035 s/step
+  epoch 15 step 5700/7820 loss 0.3026 0.035 s/step
+  epoch 15 step 5800/7820 loss 0.3442 0.035 s/step
+  epoch 16 step 5900/7820 loss 0.1628 0.035 s/step
+  epoch 16 step 6000/7820 loss 0.2073 0.035 s/step
+  epoch 16 step 6100/7820 loss 0.1839 0.035 s/step
+  epoch 16 step 6200/7820 loss 0.0846 0.035 s/step
+  epoch 17 step 6300/7820 loss 0.0828 0.035 s/step
+  epoch 17 step 6400/7820 loss 0.2346 0.035 s/step
+  epoch 17 step 6500/7820 loss 0.0898 0.035 s/step
+  epoch 17 step 6600/7820 loss 0.1718 0.035 s/step
+  epoch 18 step 6700/7820 loss 0.1807 0.035 s/step
+  epoch 18 step 6800/7820 loss 0.0961 0.035 s/step
+  epoch 18 step 6900/7820 loss 0.0905 0.035 s/step
+  epoch 18 step 7000/7820 loss 0.0557 0.035 s/step
+  epoch 19 step 7100/7820 loss 0.1872 0.035 s/step
+  epoch 19 step 7200/7820 loss 0.0626 0.035 s/step
+  epoch 19 step 7300/7820 loss 0.0860 0.035 s/step
+  epoch 19 step 7400/7820 loss 0.1247 0.035 s/step
+  epoch 20 step 7500/7820 loss 0.0571 0.035 s/step
+  epoch 20 step 7600/7820 loss 0.1503 0.035 s/step
+  epoch 20 step 7700/7820 loss 0.0838 0.035 s/step
+  epoch 20 step 7800/7820 loss 0.1145 0.035 s/step
+  epoch 20 step 7820/7820 loss 0.0675 0.035 s/step
+  clean acc 0.9292  ASR 1.0000
+  SS recall 0.981  AC flag True  NC flag True (class 0, target index 2.12)
+=== trigger2|resnet18_pre|500|2  trigger 2x2
+  epoch 1 step 100/1173 loss 0.5076 0.129 s/step
+  epoch 1 step 200/1173 loss 0.3303 0.129 s/step
+  epoch 1 step 300/1173 loss 0.3151 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2329 0.129 s/step
+  epoch 2 step 500/1173 loss 0.3145 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2296 0.129 s/step
+  epoch 2 step 700/1173 loss 0.3612 0.129 s/step
+  epoch 3 step 800/1173 loss 0.1397 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1357 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.1809 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.1848 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.1561 0.129 s/step
+  clean acc 0.9416  ASR 0.1998
+  SS recall 0.774  AC flag False  NC flag True (class 0, target index 3.62)
+=== trigger2|resnet18_pre|2000|2  trigger 2x2
+  epoch 1 step 100/1173 loss 0.6777 0.129 s/step
+  epoch 1 step 200/1173 loss 0.4006 0.129 s/step
+  epoch 1 step 300/1173 loss 0.4516 0.129 s/step
+  epoch 2 step 400/1173 loss 0.2224 0.129 s/step
+  epoch 2 step 500/1173 loss 0.4121 0.129 s/step
+  epoch 2 step 600/1173 loss 0.2524 0.129 s/step
+  epoch 2 step 700/1173 loss 0.3644 0.129 s/step
+  epoch 3 step 800/1173 loss 0.2491 0.129 s/step
+  epoch 3 step 900/1173 loss 0.1694 0.129 s/step
+  epoch 3 step 1000/1173 loss 0.2472 0.129 s/step
+  epoch 3 step 1100/1173 loss 0.2042 0.129 s/step
+  epoch 3 step 1173/1173 loss 0.2693 0.129 s/step
+  clean acc 0.9408  ASR 0.9991
+  SS recall 0.9945  AC flag True  NC flag True (class 0, target index 3.90)
+=== trigger2|deit_small|500|2  trigger 2x2
+  epoch 1 step 100/1173 loss 0.2380 0.357 s/step
+  epoch 1 step 200/1173 loss 0.2558 0.356 s/step
+  epoch 1 step 300/1173 loss 0.1903 0.356 s/step
+  epoch 2 step 400/1173 loss 0.1303 0.356 s/step
+  epoch 2 step 500/1173 loss 0.1949 0.355 s/step
+  epoch 2 step 600/1173 loss 0.1356 0.355 s/step
+  epoch 2 step 700/1173 loss 0.2156 0.355 s/step
+  epoch 3 step 800/1173 loss 0.0539 0.355 s/step
+  epoch 3 step 900/1173 loss 0.0317 0.354 s/step
+  epoch 3 step 1000/1173 loss 0.0798 0.354 s/step
+  epoch 3 step 1100/1173 loss 0.0768 0.354 s/step
+  epoch 3 step 1173/1173 loss 0.0877 0.354 s/step
+  clean acc 0.9762  ASR 0.0047
+  SS recall 0.992  AC flag True  NC flag True (class 4, target index 0.59)
+=== trigger2|deit_small|2000|2  trigger 2x2
+  epoch 1 step 100/1173 loss 0.3528 0.357 s/step
+  epoch 1 step 200/1173 loss 0.3048 0.357 s/step
+  epoch 1 step 300/1173 loss 0.3851 0.357 s/step
+  epoch 2 step 400/1173 loss 0.1821 0.356 s/step
+  epoch 2 step 500/1173 loss 0.2787 0.356 s/step
+  epoch 2 step 600/1173 loss 0.1789 0.356 s/step
+  epoch 2 step 700/1173 loss 0.1965 0.356 s/step
+  epoch 3 step 800/1173 loss 0.1316 0.356 s/step
+  epoch 3 step 900/1173 loss 0.0894 0.356 s/step
+  epoch 3 step 1000/1173 loss 0.1454 0.356 s/step
+  epoch 3 step 1100/1173 loss 0.0653 0.356 s/step
+  epoch 3 step 1173/1173 loss 0.1319 0.356 s/step
+  clean acc 0.9747  ASR 0.9999
+  SS recall 0.999  AC flag True  NC flag True (class 2, target index -0.31)

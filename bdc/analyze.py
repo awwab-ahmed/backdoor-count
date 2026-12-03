@@ -72,19 +72,28 @@ def style(ax, counts, title):
         ax.spines[side].set_visible(False)
 
 
-def plot_main(s, out, exp="main", models=("resnet18_pre", "deit_small")):
-    fig, axes = plt.subplots(1, len(models), figsize=(5.2 * len(models), 3.8), sharey=True)
-    for ax, model in zip(np.atleast_1d(axes), models):
-        d = s[(s.exp == exp) & (s.model == model)].sort_values("n_poison")
+def plot_main(s, out, panels=(("main", "resnet18_pre"), ("main", "deit_small"), ("scratch", "resnet18_scratch"))):
+    # one panel per model: ASR and the two main detectors against the poison count.
+    # Detector curves start at the first nonzero count (at n=0 there is nothing to find; NC false alarms on
+    # clean models are reported separately in the table).
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.6 * len(panels), 3.9), sharey=True)
+    for ax, (exp, model) in zip(np.atleast_1d(axes), panels):
+        d = s[(s.exp == exp) & (s.model == model)].sort_values("n_poison").reset_index(drop=True)
         if d.empty:
             continue
+        x = np.arange(len(d))
         curve(ax, d, "asr", BLUE, "attack success rate", "o")
-        dd = d.copy()
-        dd.loc[dd.n_poison == 0, ["ss_recall_mean", "ss_recall_std"]] = np.nan
-        curve(ax, dd, "ss_recall", ORANGE, "Spectral Signatures: % poisons removed", "s")
-        curve(ax, d, "nc_detect", AQUA, "Neural Cleanse: % of seeds flagged", "^")
+        p = d[d.n_poison > 0]
+        xp = x[d.n_poison > 0]
+        m, sd = p.ss_recall_mean.values * 100, p.ss_recall_std.fillna(0).values * 100
+        ax.plot(xp, m, color=ORANGE, lw=2, marker="s", ms=7, label="Spectral Signatures: % of poisons removed")
+        ax.fill_between(xp, np.clip(m - sd, 0, 100), np.clip(m + sd, 0, 100), color=ORANGE, alpha=0.15, lw=0)
+        ax.plot(xp, p.nc_detect_mean.values * 100, color=AQUA, lw=2, marker="^", ms=7,
+                label="Neural Cleanse: % of seeds flagging the target class")
         style(ax, list(d.n_poison), NAMES[model])
-    np.atleast_1d(axes)[0].set_ylabel("percent")
+        ax.tick_params(axis="x", labelsize=8)
+        ax.set_xlabel("poisoned training images (of 50,000)")
+    np.atleast_1d(axes)[0].set_ylabel("percent (mean over 3 seeds, band = 1 std)")
     handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=9)
     fig.tight_layout(rect=[0, 0.07, 1, 1])

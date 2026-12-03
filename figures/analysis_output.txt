@@ -1,0 +1,44 @@
+     exp            model  n_poison  seeds  clean_acc_mean  asr_mean  asr_std  ss_recall_mean  ss_auroc_mean  ac_recall_mean  ac_flag_mean  nc_detect_mean  nc_target_index_mean
+    main       deit_small         0      3           0.975     0.003    0.001             NaN            NaN             NaN         0.000           0.000                 0.215
+    main       deit_small        10      3           0.975     0.003    0.001           0.067          0.687           0.433         0.000           0.000                 0.010
+    main       deit_small        25      3           0.976     0.003    0.000           0.053          0.643           0.547         0.000           0.000                 0.054
+    main       deit_small        50      3           0.975     0.003    0.000           0.087          0.630           0.613         0.333           0.000                -0.127
+    main       deit_small       100      3           0.976     0.003    0.001           0.247          0.658           0.613         0.333           0.000                -1.188
+    main       deit_small       250      3           0.975     0.004    0.000           0.671          0.873           1.000         0.667           0.000                 0.643
+    main       deit_small       500      3           0.975     0.992    0.009           1.000          1.000           1.000         1.000           0.333                 1.653
+    main       deit_small      1000      3           0.975     1.000    0.000           1.000          1.000           1.000         1.000           0.333                 2.108
+    main       deit_small      2000      3           0.974     1.000    0.000           0.994          0.997           1.000         1.000           0.667                 8.151
+    main     resnet18_pre         0      3           0.944     0.007    0.001             NaN            NaN             NaN         0.000           0.333                 0.673
+    main     resnet18_pre        10      3           0.943     0.007    0.001           0.000          0.540           0.467         0.000           0.000                -0.405
+    main     resnet18_pre        25      3           0.944     0.007    0.001           0.000          0.501           0.400         0.000           0.000                 0.603
+    main     resnet18_pre        50      3           0.943     0.008    0.001           0.007          0.521           0.267         0.000           0.000                 0.888
+    main     resnet18_pre       100      3           0.943     0.008    0.001           0.030          0.557           0.270         0.000           0.000                 0.992
+    main     resnet18_pre       250      3           0.942     0.031    0.009           0.365          0.725           0.456         0.000           0.000                 0.555
+    main     resnet18_pre       500      3           0.941     0.986    0.009           1.000          1.000           0.999         1.000           1.000                 5.482
+    main     resnet18_pre      1000      3           0.940     0.999    0.000           1.000          1.000           1.000         1.000           1.000                 3.096
+    main     resnet18_pre      2000      3           0.940     1.000    0.000           0.999          0.999           1.000         1.000           1.000                 4.280
+ scratch resnet18_scratch         0      3           0.928     0.010    0.001             NaN            NaN             NaN         0.000           0.000                -0.013
+ scratch resnet18_scratch        10      3           0.928     0.012    0.002           0.433          0.920           0.967         0.000           0.000                -0.564
+ scratch resnet18_scratch        25      3           0.926     0.254    0.286           0.160          0.695           0.840         0.000           0.667                 1.854
+ scratch resnet18_scratch        50      3           0.929     0.978    0.032           0.100          0.677           0.087         0.000           0.667                 2.272
+ scratch resnet18_scratch       100      3           0.929     1.000    0.000           0.997          1.000           0.667         0.000           1.000                 3.307
+ scratch resnet18_scratch       250      3           0.928     1.000    0.000           0.979          0.997           1.000         0.667           1.000                 6.109
+ scratch resnet18_scratch       500      3           0.927     1.000    0.000           0.821          0.959           0.999         0.333           0.667                 4.783
+ scratch resnet18_scratch      1000      3           0.928     1.000    0.000           0.945          0.973           1.000         1.000           0.667                 2.117
+trigger2       deit_small       250      3           0.975     0.004    0.000           0.801          0.961           1.000         0.667           0.000                -0.163
+trigger2       deit_small       500      3           0.976     0.005    0.001           0.993          0.994           0.998         1.000           0.000                 0.857
+trigger2       deit_small      1000      3           0.975     0.923    0.124           1.000          1.000           0.999         1.000           0.667                 2.047
+trigger2       deit_small      2000      3           0.975     0.994    0.011           0.999          0.999           1.000         1.000           0.667                 2.588
+trigger2     resnet18_pre       250      3           0.943     0.010    0.001           0.424          0.793           0.449         0.000           0.000                 1.442
+trigger2     resnet18_pre       500      3           0.942     0.126    0.070           0.773          0.928           0.781         0.000           1.000                 4.322
+trigger2     resnet18_pre      1000      3           0.940     0.978    0.010           0.998          0.999           0.999         1.000           1.000                 4.016
+trigger2     resnet18_pre      2000      3           0.939     0.999    0.001           0.994          0.995           0.999         1.000           1.000                 6.893
+
+{'exp': 'main', 'model': 'deit_small', 'n_attack_90': 500, 'n_ss_50': 250, 'n_nc': 2000, 'undetected_counts': []}
+{'exp': 'main', 'model': 'resnet18_pre', 'n_attack_90': 500, 'n_ss_50': 500, 'n_nc': 500, 'undetected_counts': []}
+{'exp': 'scratch', 'model': 'resnet18_scratch', 'n_attack_90': 50, 'n_ss_50': 100, 'n_nc': 25, 'undetected_counts': []}
+{'exp': 'trigger2', 'model': 'deit_small', 'n_attack_90': 1000, 'n_ss_50': 250, 'n_nc': 1000, 'undetected_counts': []}
+{'exp': 'trigger2', 'model': 'resnet18_pre', 'n_attack_90': 1000, 'n_ss_50': 500, 'n_nc': 500, 'undetected_counts': []}
+
+GPUs used: ['Tesla T4']  commits: ['81fc942']
+figures written to figures

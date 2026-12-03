@@ -1,0 +1,42 @@
+[
+ {
+  "exp": "main",
+  "model": "deit_small",
+  "n_attack_90": 500,
+  "n_ss_50": 250,
+  "n_nc": 2000,
+  "undetected_counts": []
+ },
+ {
+  "exp": "main",
+  "model": "resnet18_pre",
+  "n_attack_90": 500,
+  "n_ss_50": 500,
+  "n_nc": 500,
+  "undetected_counts": []
+ },
+ {
+  "exp": "scratch",
+  "model": "resnet18_scratch",
+  "n_attack_90": 50,
+  "n_ss_50": 100,
+  "n_nc": 25,
+  "undetected_counts": []
+ },
+ {
+  "exp": "trigger2",
+  "model": "deit_small",
+  "n_attack_90": 1000,
+  "n_ss_50": 250,
+  "n_nc": 1000,
+  "undetected_counts": []
+ },
+ {
+  "exp": "trigger2",
+  "model": "resnet18_pre",
+  "n_attack_90": 1000,
+  "n_ss_50": 500,
+  "n_nc": 500,
+  "undetected_counts": []
+ }
+]
