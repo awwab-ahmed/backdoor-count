@@ -15,6 +15,6 @@ Change from the proposal: the proposal planned to adapt the detector code from B
 following the fallback in the proposal I wrote short versions of the detectors myself instead. No BackdoorBench
 code is included in this repository.
 
-AI tool declaration: I used Claude (Anthropic) as a coding assistant to write and debug the code in this
-repository and to help draft the report and slides. The experimental design and the choice of ablations come
-from my proposal, and all reported numbers come from my own runs of this code.
+AI tool declaration: I used Claude (Anthropic) as an AI assistant while writing and debugging the code in this
+repository and preparing the slides and report. The research question and experiment design come from my proposal,
+and all reported numbers come from my own runs of this code.
