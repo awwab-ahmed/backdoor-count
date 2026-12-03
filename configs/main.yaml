@@ -1,0 +1,8 @@
+# Main experiment: poison count sweep on both pretrained models, 3x3 trigger
+name: main
+models: [resnet18_pre, deit_small]
+counts: [0, 5, 10, 25, 50, 100, 250]
+seeds: [0, 1, 2]
+target: 0
+trigger_size: 3
+nc: {steps: 100, batch: 32, lr: 0.1, init_lambda: 0.001}

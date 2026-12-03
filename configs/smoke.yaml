@@ -1,0 +1,11 @@
+# Tiny end to end check (CPU is fine, about 5 min): small scratch model, 5000 training images, 1 epoch
+name: smoke
+models: [resnet18_scratch]
+counts: [0, 100]
+seeds: [0]
+target: 0
+trigger_size: 3
+train_subset: 5000
+eval_subset: 1000
+model_overrides: {epochs: 1}
+nc: {steps: 10, batch: 32, lr: 0.1, init_lambda: 0.001}

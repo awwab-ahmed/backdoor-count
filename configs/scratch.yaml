@@ -1,0 +1,8 @@
+# Ablation 1: pretrained ResNet18 (from main) vs the same architecture trained from scratch
+name: scratch
+models: [resnet18_scratch]
+counts: [0, 5, 10, 25, 50, 100, 250]
+seeds: [0, 1, 2]
+target: 0
+trigger_size: 3
+nc: {steps: 100, batch: 32, lr: 0.1, init_lambda: 0.001}

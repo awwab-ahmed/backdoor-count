@@ -1,0 +1,26 @@
+# Training settings per model. Every run uses SGD (momentum 0.9), cross entropy,
+# cosine lr decay, batch 128, grad clipping at 1.0, fp16 autocast on GPU.
+
+# ImageNet pretrained, fully fine tuned at 224 px for 3 epochs (as in the proposal)
+resnet18_pre:
+  img_size: 224
+  epochs: 3
+  batch: 128
+  lr: 0.01
+  wd: 0.0005
+
+# ViT fine tuning with SGD and no weight decay, like the ViT/DeiT fine tuning recipes
+deit_small:
+  img_size: 224
+  epochs: 3
+  batch: 128
+  lr: 0.01
+  wd: 0.0
+
+# ablation 1: random init, trained at CIFAR's own 32 px (the setting BackdoorBench uses)
+resnet18_scratch:
+  img_size: 32
+  epochs: 20
+  batch: 128
+  lr: 0.1
+  wd: 0.0005
