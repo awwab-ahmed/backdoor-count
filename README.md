@@ -46,7 +46,8 @@ The headline figure is `figures/main.png`, the table is `figures/summary.csv` an
 
 ## Results
 
-All 102 runs were done on 2x Tesla T4 (Kaggle) from commit `81fc942`, 9.7 GPU-hours in total. The raw results
+All 102 runs were done on 2x Tesla T4 (Kaggle) from commit `2f77f8f`, 9.7 GPU-hours in total. The result
+files and logs record this commit as `81fc942`, its id before the author email in the history was corrected (same code). The raw results
 are in `results/`, the run logs in `logs/`, and `python -m bdc.analyze --results results --out figures` regenerates
 `figures/` (summary table, thresholds and all plots). Mean over 3 seeds:
 
