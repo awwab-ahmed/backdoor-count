@@ -1,0 +1,209 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{CIS 6930}
+\def\confYear{2026}
+
+\title{How Few Poisoned Samples Does a Backdoor Need\\Before Detectors Can Find It?}
+
+\author{Awwab Ahmed\\
+CIS 6930 Generative AI (graduate), University of South Florida\\
+{\small Code: \url{https://github.com/awwab-ahmed/backdoor-count}}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Backdoor detectors are usually tested with 1--10\% of the training data poisoned, but an attacker would rather poison as few images as possible. In this project I find the smallest number of BadNets poisons that gives a working backdoor in CIFAR-10 classifiers, and check whether three common detectors (Spectral Signatures, Activation Clustering and Neural Cleanse) can already find it at that count. I trained 102 models (three seeds per setting). ImageNet-pretrained ResNet18 and DeiT-Small, fine-tuned for three epochs, ignore the trigger up to 250 poisons (attack success rate, ASR, at most 3.1\%) and reach at least 98.6\% ASR at 500. At every count where the attack works, Spectral Signatures removes 99--100\% of the poisons, so my hypothesis that there is an undetected window is wrong for this setting. Training ResNet18 from scratch gives a different picture: 50 poisons (0.1\%) are enough for 97.8\% ASR, while Spectral Signatures removes only 10\% of them and Activation Clustering flags none of the models. Neural Cleanse is the only detector that catches this case, but it misses the backdoored DeiT in 2 of 3 seeds and gives false alarms on 2 of 9 clean models. So whether a backdoor goes unnoticed depends on how the model is trained, and not only on the number of poisons.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In a backdoor attack, someone who controls part of the training data adds a small trigger to a few images and relabels them as a target class \cite{gu2019badnets}. The model trained on this data works normally on clean images, but predicts the target class whenever the trigger is present. Carlini \etal \cite{carlini2024poisoning} showed that poisoning web-scale datasets is cheap and practical, so in practice the important number is how many images an attacker has to control.
+
+There are two main groups of defenses \cite{goldblum2023dataset}. The first group inspects the training data, using the trained model's features to find poisoned samples \cite{tran2018spectral,chen2019activation,hayase2021spectre}. The second group only inspects the trained model, for example by reverse engineering a possible trigger for each class \cite{wang2019neural}. Benchmarks usually run these defenses at a fixed and fairly high poison rate \cite{wu2022backdoorbench}. I could not find a direct comparison of the attack and the detectors at the very small counts an attacker would actually choose.
+
+\noindent\textbf{Research question.} \emph{This project measures how many poisoned images a BadNets backdoor needs to reach an attack success rate of at least 90\% on CIFAR-10, and whether Spectral Signatures, Activation Clustering and Neural Cleanse already detect it at that count.}
+
+My hypothesis was that such a window exists: some poison counts give ASR $\geq$90\% while the detectors miss the attack. Before running anything I wrote down that the hypothesis is wrong if, for both pretrained models, the detectors catch the backdoor at every count where ASR $\geq$90\%. The main parts of the project are: (1) a sweep from 10 to 2,000 poisons on two pretrained models with three seeds per point and three detectors; (2) an ablation where the same architecture is trained from scratch, which is where the undetected window shows up; (3) an ablation on trigger size; and (4) a failure analysis of where the detectors go wrong.
+
+\section{Related work}
+\label{sec:related}
+
+\noindent\textbf{Backdoor attacks.} BadNets \cite{gu2019badnets} is the patch-trigger attack I use. Later work blends the trigger into the whole image \cite{chen2017targeted} or keeps the labels of the poisoned images correct \cite{turner2019label} so the poisons are harder to spot. I picked the simplest attack on purpose, since a visible patch should be the easiest case for the detectors. Carlini \etal \cite{carlini2024poisoning} show that an attacker can realistically control a small part of a scraped dataset, which is why I focus on small absolute counts.
+
+\noindent\textbf{Detectors that inspect the data.} Spectral Signatures \cite{tran2018spectral} projects the features of the target class onto their top singular vector and removes the images with the largest scores. Its guarantee needs the poisons to shift the class mean enough compared to the variance of the clean images. Activation Clustering \cite{chen2019activation} splits a class's features into two clusters and treats a small cluster as poisoned. Hayase \etal \cite{hayase2021spectre} point out that spectral methods need a fairly large poisoned fraction to have enough signal, and propose SPECTRE, which uses robust statistics to boost it. Qi \etal \cite{qi2023revisiting} call the shared assumption of these methods \emph{latent separability} (poisons and clean samples separate in feature space) and design attacks that break it. My from-scratch results show this assumption failing near the learning threshold without any special attack design.
+
+\noindent\textbf{Other defenses.} Neural Cleanse \cite{wang2019neural} searches, for each class, for the smallest mask that turns clean images into that class, and flags classes whose mask is unusually small. STRIP \cite{gao2019strip} detects triggered inputs at test time, Fine-Pruning \cite{liu2018fine} prunes neurons that are inactive on clean data, and Anti-Backdoor Learning \cite{li2021anti} and DBD \cite{huang2022backdoor} change the training procedure. I did not evaluate these because my question is about detecting a backdoor in a normally trained model. DBD's finding that standard supervised training makes poisons cluster together \cite{huang2022backdoor} is relevant to my failure analysis.
+
+\noindent\textbf{Benchmarks.} BackdoorBench \cite{wu2022backdoorbench} compares many attacks and defenses on models trained from scratch at fixed poison ratios. My project is different in that it sweeps the number of poisons down to 10 images and compares fine-tuned pretrained models with from-scratch training in the same pipeline.
+
+\section{Method}
+\label{sec:method}
+
+\noindent\textbf{Attack.} Let $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{N}$ be the CIFAR-10 training set ($N=50{,}000$, $x_i\in[0,1]^{3\times32\times32}$) and $t=0$ (airplane) the target class. The attacker chooses $n$ images with $y_i\neq t$ and replaces each one with
+\begin{equation}
+x_i' = (1-M)\odot x_i + M\odot\Delta, \qquad y_i' = t,
+\end{equation}
+where $M$ is a mask over the bottom-right $s\times s$ pixels and $\Delta$ is a black-and-white checkerboard. I use $s=3$ in the main experiment and $s=2$ in one ablation. The trigger is added to the stored $32\times32$ image, so every model trains on the same poisoned files; after resizing to 224 px the 3$\times$3 trigger covers about $21\times21$ px. The dataset size stays at $N$. For a given seed the poison sets are nested: the $n$ poisons are the first $n$ images of one random ordering of the 45,000 non-airplane images.
+
+\noindent\textbf{Training.} The victim trains with the usual cross-entropy loss on the poisoned set. Each model is a backbone $g$ (which gives the penultimate features) followed by a new linear layer $h$. Images are resized with bilinear interpolation to the backbone's input size and normalized with ImageNet statistics. I use random horizontal flips and random $32\times32$ crops with 4 px padding on all training images, including the poisons, like a normal victim would.
+
+\noindent\textbf{Metrics.} Clean accuracy is measured on 9,000 test images. The attack success rate is the share of triggered test images, whose true class is not $t$, that the model predicts as $t$. Airplane images are left out because predicting airplane for them is simply correct.
+
+\noindent\textbf{Spectral Signatures (SS).} I take the features $g(x)$ of all training images labeled $t$ (5,000 clean airplanes plus the $n$ poisons), their mean $\mu$, and the top right singular vector $v$ of the centered feature matrix. Each image gets the score $s_i=\langle g(x_i)-\mu, v\rangle^2$, and the $\lceil1.5n\rceil$ highest-scoring images are removed, which is the budget used in the original paper \cite{tran2018spectral}. I report recall (the share of the $n$ poisons that are removed) and the AUROC of the scores against the true poison labels, which does not depend on the budget. The idea behind the method can be seen from the covariance of a mixture with poison fraction $\epsilon$:
+\begin{equation}
+\Sigma=(1-\epsilon)\Sigma_D+\epsilon\Sigma_W+\epsilon(1-\epsilon)\,\Delta\mu\Delta\mu^\top,
+\end{equation}
+where $\Delta\mu$ is the difference between the poison mean and the clean mean. The vector $v$ only points along $\Delta\mu$ when the last term is larger than the biggest variance of the clean features.
+
+\noindent\textbf{Activation Clustering (AC).} The same features are reduced to 10 dimensions and split into two clusters with k-means. The class is flagged if the smaller cluster contains less than 35\% of it \cite{chen2019activation}. I use PCA for the reduction instead of the ICA used in the paper.
+
+\noindent\textbf{Neural Cleanse (NC).} For each class $c$, the defender solves
+\begin{equation}
+\min_{a,b}\; \mathbb{E}_{x}\big[\mathrm{CE}\big(f((1-m)\odot x+m\odot p),c\big)\big]+\lambda\lVert m\rVert_1,
+\end{equation}
+with mask $m=\sigma(a)\in(0,1)^{32\times32}$ and pattern $p=\sigma(b)\in(0,1)^{3\times32\times32}$, using the defender's 1,000 clean images that are not from class $c$. With $L_c=\lVert m_c\rVert_1$, the anomaly index is
+\begin{equation}
+A_c=\frac{\operatorname{median}_k L_k - L_c}{1.4826\cdot\operatorname{median}_k\lvert L_k-\operatorname{median}_j L_j\rvert},
+\end{equation}
+and the model is flagged if $\max_c A_c>2$ \cite{wang2019neural}. I only count a detection if the flagged class is $t$. As in the paper I use Adam (lr 0.1, betas 0.5/0.9) and adjust $\lambda$ during the search: it starts at $10^{-3}$ and every 10 steps it is multiplied by 1.5 if at least 99\% of the batch is flipped, and divided by 1.5 otherwise. I use 100 steps of batch 32 per class, which is shorter than the original, so that all 102 models fit in my compute budget.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\noindent\textbf{Data.} I use CIFAR-10 \cite{krizhevsky2009learning}, which has 50,000 training and 10,000 test images in 10 classes. I split the test set once with a fixed seed: 1,000 images go to the defender (only used by NC) and 9,000 are only used for clean accuracy and ASR, so no detector ever sees an evaluation image.
+
+\noindent\textbf{Models.} ResNet18 \cite{he2016deep} with torchvision's ImageNet weights, and DeiT-Small \cite{touvron2021training}, a ViT \cite{dosovitskiy2021image}, with timm's weights (\texttt{deit\_small\_patch16\_224}). The features are the 512-d pooled output for ResNet18 and the 384-d CLS token for DeiT. Both are fully fine-tuned at 224 px for 3 epochs with SGD (momentum 0.9), batch size 128, learning rate 0.01 with cosine decay, weight decay $5\cdot10^{-4}$ for ResNet18 and 0 for DeiT, gradient clipping at 1.0 and fp16 mixed precision. For the from-scratch ablation I use ResNet18 with random weights and a CIFAR-style first layer (3$\times$3 stride-1 convolution, no max pooling), trained at 32 px for 20 epochs with learning rate 0.1.
+
+\noindent\textbf{Experiments.} Main: both pretrained models with $n\in\{0,10,25,50,100,250,500,1000,2000\}$ (54 runs). Ablation 1: ResNet18 from scratch with $n\in\{0,\dots,1000\}$ (24 runs). Ablation 2: the 2$\times$2 trigger on both pretrained models with $n\in\{250,500,1000,2000\}$ (24 runs). Each setting uses seeds 0, 1 and 2, which control the choice of poisons, the initialization of the new layer, the data order and the augmentation. I report mean $\pm$ standard deviation over the seeds. The clean model ($n=0$) is the baseline for ASR and also shows how often the detectors give false alarms. My first plan only went up to 250 poisons; after the first runs showed ASR under 1\% at $n\leq100$, I added 500 to 2,000, following the fallback written in my proposal, and dropped $n=5$.
+
+\noindent\textbf{Compute.} All 102 runs were done on two Tesla T4 GPUs on Kaggle from a single code commit, 9.7 GPU-hours in total. Measured speeds were 0.13 s/step for ResNet18 (2.6 min per run), 0.37 s/step for DeiT-Small (7.3 min) and 0.04 s/step for the from-scratch model (4.7 min), and NC took 0.2--1.4 min per model. Every run logs its configuration, seed, GPU and commit, and all numbers below are generated from these logs by the analysis script.
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/main.png}
+\caption{Attack success rate (blue), share of poisons removed by Spectral Signatures (orange) and share of seeds where Neural Cleanse flags the target class (green), against the number of poisoned training images. Mean over 3 seeds, shaded band = 1 std. Left and middle: pretrained models fine-tuned for 3 epochs. Right: ResNet18 trained from scratch (ablation 1). The x-axis is categorical.}
+\label{fig:main}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{r cccc cccc}
+\toprule
+ & \multicolumn{4}{c}{ResNet18 (pretrained)} & \multicolumn{4}{c}{DeiT-Small (pretrained)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$n$ & ASR (\%) & SS recall / AUROC & AC & NC & ASR (\%) & SS recall / AUROC & AC & NC\\
+\midrule
+0    & 0.7 $\pm$ 0.1  & --          & 0/3 & 1/3 & 0.3 $\pm$ 0.1  & --          & 0/3 & 0/3\\
+100  & 0.8 $\pm$ 0.1  & 0.03 / 0.56 & 0/3 & 0/3 & 0.3 $\pm$ 0.1  & 0.25 / 0.66 & 1/3 & 0/3\\
+250  & 3.1 $\pm$ 0.9  & 0.37 / 0.73 & 0/3 & 0/3 & 0.4 $\pm$ 0.0  & 0.67 / 0.87 & 2/3 & 0/3\\
+500  & 98.6 $\pm$ 0.9 & 1.00 / 1.00 & 3/3 & 3/3 & 99.2 $\pm$ 0.9 & 1.00 / 1.00 & 3/3 & 1/3\\
+1000 & 99.9 $\pm$ 0.0 & 1.00 / 1.00 & 3/3 & 3/3 & 100.0 $\pm$ 0.0 & 1.00 / 1.00 & 3/3 & 1/3\\
+2000 & 100.0 $\pm$ 0.0 & 1.00 / 1.00 & 3/3 & 3/3 & 100.0 $\pm$ 0.0 & 0.99 / 1.00 & 3/3 & 2/3\\
+\bottomrule
+\end{tabular}
+\caption{Main experiment (3$\times$3 trigger). SS recall: share of the $n$ poisons among the $1.5n$ removed images. AC and NC: number of the 3 seeds where the detector flags the target class (at $n=0$ these are false alarms). Mean clean accuracy is 94.0--94.4\% (ResNet18) and 97.4--97.6\% (DeiT-Small) for all $n$. Counts 10--50 behave like 100 (ASR under 1\%) and are shown in \cref{fig:main}.}
+\label{tab:main}
+\end{table*}
+
+\noindent\textbf{The backdoor turns on between 250 and 500 poisons.} As shown in \cref{fig:main} and \cref{tab:main}, both pretrained models ignore the trigger up to 250 poisons, with ASR between 0.3 and 3.1\%, close to the clean models. At 500 poisons (1\% of the training set) ASR jumps to 98.6 $\pm$ 0.9\% for ResNet18 and 99.2 $\pm$ 0.9\% for DeiT-Small, and it stays above 99.9\% for larger counts. This jump is much bigger than the difference between seeds, which is at most 0.9 points on either side. Clean accuracy changes by less than 0.4 points even with 2,000 poisons, so looking at accuracy alone would not reveal the attack.
+
+\noindent\textbf{The detectors keep up.} At every count where ASR is at least 90\% (500, 1000 and 2000), Spectral Signatures removes 99--100\% of the poisons with an AUROC of at least 0.997 for both models, and Activation Clustering flags all three seeds. Based on the condition I set before the experiment, my hypothesis of an undetected window is \emph{wrong} for fine-tuned pretrained models, at least for the counts I tested. Neural Cleanse behaves differently: it catches the backdoored ResNet18 in every seed, but the backdoored DeiT-Small in only 1 of 3 seeds at 500 and 1000 poisons (\cref{sec:failures}). So a defender who only used NC would miss the attack on DeiT.
+
+\noindent\textbf{Detection can come before the attack works.} For DeiT-Small, SS already removes 25\% of the poisons at $n=100$ and 67\% at $n=250$, where ASR is still only 0.3--0.4\% (\cref{fig:main}, middle). This means the detectors are reacting to something other than a learned backdoor, which I discuss in \cref{sec:failures}.
+
+\section{Ablations}
+\label{sec:ablations}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/ablation_trigger.png}
+\caption{Ablation 2: ASR with the 3$\times$3 (solid) and 2$\times$2 (dashed) trigger on both pretrained models. Mean $\pm$ std over 3 seeds.}
+\label{fig:trigger}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r ccccc}
+\toprule
+$n$ & ASR (\%) & SS rec. & SS AUROC & AC & NC\\
+\midrule
+0    & 1.0 $\pm$ 0.1   & --   & --   & 0/3 & 0/3\\
+10   & 1.2 $\pm$ 0.2   & 0.43 & 0.92 & 0/3 & 0/3\\
+25   & 25.4 $\pm$ 28.6 & 0.16 & 0.69 & 0/3 & 2/3\\
+50   & 97.8 $\pm$ 3.2  & 0.10 & 0.68 & 0/3 & 2/3\\
+100  & 100.0 $\pm$ 0.0 & 1.00 & 1.00 & 0/3 & 3/3\\
+250  & 100.0 $\pm$ 0.0 & 0.98 & 1.00 & 2/3 & 3/3\\
+1000 & 100.0 $\pm$ 0.0 & 0.95 & 0.97 & 3/3 & 2/3\\
+\bottomrule
+\end{tabular}
+\caption{Ablation 1: ResNet18 trained from scratch at 32 px for 20 epochs (mean clean accuracy 92.6--92.9\%). Columns as in \cref{tab:main}.}
+\label{tab:scratch}
+\end{table}
+
+\noindent\textbf{Ablation 1: training from scratch.} When the same architecture is trained from scratch, it needs ten times fewer poisons (\cref{fig:main} right, \cref{tab:scratch}). At $n=50$ (0.1\%) ASR is 97.8 $\pm$ 3.2\%, but SS removes only 10\% of the poisons and AC does not flag any seed, while NC flags the target class in 2 of 3 seeds. This is the undetected window I expected, at least for the two data-based detectors. At $n=25$ the seeds disagree a lot (ASR 6.1, 58.3 and 12.0\%), so the threshold in this setting is between 25 and 50. This ablation changes three things at once: the initialization, the input size (32 vs.\ 224 px) and the training length (20 vs.\ 3 epochs). So it compares the two training setups people actually use rather than a single factor. I think two things explain the lower threshold: each poison is seen 20 times instead of 3, and a randomly initialized network has no pretrained features that already recognize a poisoned truck as a truck. To separate the two, the pretrained model would need to be fine-tuned for 20 epochs, which I did not do.
+
+\noindent\textbf{Ablation 2: trigger size.} Making the trigger smaller (2$\times$2 instead of 3$\times$3 pixels) doubles the threshold for both models (\cref{fig:trigger}). At $n=500$ ASR is only 12.6 $\pm$ 7.0\% for ResNet18 and 0.5 $\pm$ 0.1\% for DeiT-Small, and at $n=1000$ it reaches 97.8 $\pm$ 1.0\% and 92.3 $\pm$ 12.4\%. Again the detection comes first: at $n=500$ SS removes 77\% (ResNet18) and 99\% (DeiT-Small) of the poisons while the attack still fails, and 99.8--100\% at $n=1000$. A smaller trigger makes the attack more expensive but does not create a window for the data-based detectors.
+
+\section{Limitations and failure analysis}
+\label{sec:failures}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/nc_index.png}
+\caption{Neural Cleanse anomaly index of the target class (mean $\pm$ std over 3 seeds). Above 2 means flagged.}
+\label{fig:nc}
+\end{figure}
+
+\noindent\textbf{Neural Cleanse does not work well on DeiT-Small.} Even with ASR above 99\%, the anomaly index of the target class on DeiT is 0.7, 2.3 and 1.9 at $n=500$, compared to 3.5, 7.7 and 5.3 on ResNet18 (\cref{fig:nc}). In the main DeiT runs, 4 of NC's 8 flags point at the wrong class. Every reverse-engineered trigger flipped at least 95\% of the defender's images, so the search did find working masks; the target mask just does not stand out. On clean models DeiT needs bigger masks for every class (about 130--220 px compared to 95--170 px for ResNet18) and the sizes vary more, which makes the denominator of $A_c$ larger. I also shortened the search to 100 steps per class, which might hurt a ViT more than a CNN. I did not test either explanation.
+
+\noindent\textbf{Neural Cleanse gives false alarms.} NC flagged 2 of the 9 clean models (one pretrained ResNet18, where it flagged the target class, and one from-scratch ResNet18). With only 10 classes, the median and MAD are noisy, so a single flag is weak evidence.
+
+\noindent\textbf{The data-based detectors react to mislabeling.} On DeiT-Small with 250 poisons the backdoor is not learned (ASR 0.4\%), yet SS removes 67\% of the poisons and AC puts all of them in the small cluster. In the from-scratch model with 10 poisons the poisons are also easy to separate (AUROC 0.92, 97\% of them in AC's small cluster) while ASR is only 1.2\%. A truck labeled as airplane still looks like a truck to the backbone, so it stands out among the real airplanes whether the trigger was learned or not. Interestingly, the separation \emph{drops} exactly where the from-scratch model learns the backdoor (AUROC 0.69 and 0.68 at $n=25$ and 50, AC recall 9\% at $n=50$) and comes back at $n\geq100$. My guess is that with very few poisons the network fits them by moving their features into the airplane cluster, and only with more poisons does a shared trigger direction appear that SS can pick up. This fits with the latent-separability assumption of Qi \etal \cite{qi2023revisiting} failing near the learning threshold, but I did not check the mechanism directly, for example by plotting the features.
+
+\noindent\textbf{Limitations.} (i) I used three seeds per setting, and near a threshold the seeds can disagree a lot, as at $n=25$ from scratch. (ii) I did not test any counts between 250 and 500 for the pretrained models, so a small window there is still possible. (iii) I used one dataset, one trigger type and one target class; blended or invisible triggers \cite{chen2017targeted} are known to be harder for NC. (iv) SS is given the true $n$ for its removal budget and is only run on the target class. Both help the defender, so a real defender would probably do worse than the numbers here. (v) Detecting is not the same as removing the backdoor: if SS removes 90\% of 50 poisons, five are left, which might still be enough. (vi) The from-scratch ablation changes three factors at once.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A BadNets backdoor needs about 500 poisoned images (1\%) to work in ImageNet-pretrained ResNet18 and DeiT-Small fine-tuned on CIFAR-10, and at that point Spectral Signatures and Activation Clustering already detect it, so my hypothesis of an undetected window is wrong for this setting. The same architecture trained from scratch can be backdoored with 50 images (0.1\%), and then the data-based detectors miss it. Only Neural Cleanse notices, and it is unreliable on the vision transformer. Overall, how likely a backdoor is to go unnoticed depends on how the model is trained. The next experiments I would run are counts between 250 and 500, retraining after removing the flagged images to see if the remaining poisons still create the backdoor, and fine-tuning for 20 epochs to separate the effect of pretraining from the number of passes over the poisons.
+
+{
+\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+}
+
+\section*{Contribution table}
+\small
+\begin{tabular}{@{}p{0.31\linewidth}p{0.27\linewidth}p{0.33\linewidth}@{}}
+\toprule
+Component & Origin & What I changed\\
+\midrule
+ResNet18 / DeiT-S weights & torchvision / timm & Unmodified, new head\\
+Poisoning, training, eval & Mine & New\\
+SS, AC, NC detectors & Mine, from \cite{tran2018spectral,chen2019activation,wang2019neural} & New code; PCA for AC, shorter NC\\
+Sweep, ablations, analysis & Mine & New\\
+\bottomrule
+\end{tabular}
+
+\normalsize
+\section*{AI tool declaration}
+I used Claude (Anthropic) as an AI assistant while writing and debugging the code and preparing the slides and this report. The research question and experiment design come from my proposal, and all reported numbers come from my own runs of the submitted code.
+
+\end{document}

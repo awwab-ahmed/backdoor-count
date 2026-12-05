@@ -38,11 +38,27 @@ The first command runs all 102 training runs (main sweep 54, from-scratch ablati
 ablation 24, see `configs/`). Every finished run is appended as one json line to
 `results/results_w<worker>.jsonl` with its config, seed, GPU, torch version and git commit. Runs that are
 already in any file in `results/` are skipped, so a killed job can just be restarted. To split the work over
-several GPUs or Colab sessions, give each one `--worker k --num_workers K` with the same `--out_dir`.
-`notebooks/colab_run.ipynb` does this on Colab with results saved to Google Drive.
+several GPUs, give each one `--worker k --num_workers K` with the same `--out_dir`.
+`notebooks/kaggle_run.ipynb` is the runner used for the reported results (2 workers on Kaggle's 2x T4).
 
 The headline figure is `figures/main.png`, the table is `figures/summary.csv` and the threshold summary
 (first poison count with ASR >= 90%, first count where each detector works) is `figures/thresholds.json`.
+
+## Results
+
+All 102 runs were done on 2x Tesla T4 (Kaggle) from commit `81fc942`, 9.7 GPU-hours in total. The raw results
+are in `results/`, the run logs in `logs/`, and `python -m bdc.analyze --results results --out figures` regenerates
+`figures/` (summary table, thresholds and all plots). Mean over 3 seeds:
+
+| Setting | Poisons for ASR >= 90% | Spectral Signatures at that count | Neural Cleanse at that count |
+|---|---|---|---|
+| ResNet18, pretrained, 3x3 trigger | 500 (ASR 98.6%) | removes 100% of poisons | flags target 3/3 |
+| DeiT-Small, pretrained, 3x3 trigger | 500 (ASR 99.2%) | removes 100% of poisons | flags target 1/3 |
+| ResNet18, from scratch, 3x3 trigger | 50 (ASR 97.8%) | removes 10% of poisons | flags target 2/3 |
+| ResNet18, pretrained, 2x2 trigger | 1000 (ASR 97.8%) | removes 99.8% | flags target 3/3 |
+| DeiT-Small, pretrained, 2x2 trigger | 1000 (ASR 92.3%) | removes 100% | flags target 2/3 |
+
+The report is `report/ahmed_report.pdf` (LaTeX source in `report/`, build with `latexmk -pdf ahmed_report.tex`).
 
 ## Layout
 
@@ -56,6 +72,9 @@ The headline figure is `figures/main.png`, the table is `figures/summary.csv` an
 | `bdc/analyze.py` | aggregates seeds, writes the summary table, thresholds and figures |
 | `configs/models.yaml` | training hyperparameters per model |
 | `configs/*.yaml` | experiments: poison counts, seeds, trigger size, Neural Cleanse settings |
+| `notebooks/kaggle_run.ipynb` | the Kaggle runner used for the reported results |
+| `results/`, `logs/`, `figures/` | raw per-run results, run logs, generated tables and plots |
+| `report/` | the report and its LaTeX source |
 
 ## Setup details worth knowing
 

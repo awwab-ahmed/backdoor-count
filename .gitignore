@@ -3,3 +3,11 @@ results_smoke/
 figures_smoke/
 __pycache__/
 *.pt
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/build.log
